@@ -1,0 +1,259 @@
+{
+  "sigma": 0.01,
+  "threshold_D": 25.0,
+  "tolerances": {
+    "p": 0.05,
+    "lam_rel": 0.1,
+    "eps_rel": 0.1
+  },
+  "budget": {
+    "max_calls": 16,
+    "max_particles": 5,
+    "max_obs": 50,
+    "max_duration": 10.0,
+    "rho_min": 0.5,
+    "rho_max": 2.0,
+    "speed_cap": 1.2,
+    "rho_lab": 3.0
+  },
+  "effective_strength_per_unit_eps": {
+    "inverse_square": 26.961961331986185,
+    "linear": 0.9999999998822139,
+    "fractional": 40.3478309708002,
+    "screened": 541.7665267780627
+  },
+  "min_detectable_eps": {
+    "inverse_square": 0.0003638072713140892,
+    "linear": 0.001614192429980357,
+    "fractional": 0.0002506688635599837,
+    "screened": 0.00010028390068037887
+  },
+  "configs": [
+    {
+      "world": "inverse_square,eps=0.0",
+      "law": "inverse_square",
+      "eps": 0.0,
+      "D_law": 257332.35277574728,
+      "law_identifiable": true,
+      "se": {
+        "k": 6.0618900184890335e-05,
+        "eps": 7.248856966959902e-05
+      },
+      "parameters_identifiable": true,
+      "fraction_observed": 1.0,
+      "seconds": 53.1,
+      "target_share": 0.0
+    },
+    {
+      "world": "inverse_square,eps=0.001854",
+      "law": "inverse_square",
+      "eps": 0.001854,
+      "D_symmetry": 561.2409909011546,
+      "symmetry_identifiable": true,
+      "D_law": 248878.92448055517,
+      "law_identifiable": true,
+      "se": {
+        "k": 6.06293382820097e-05,
+        "eps": 7.342129318480257e-05
+      },
+      "parameters_identifiable": true,
+      "fraction_observed": 1.0,
+      "rho_max_reached": 2.9999677538912484,
+      "effective_strength": 0.0499256146516382,
+      "share_p95": 0.02725977345283102,
+      "seconds": 114.0,
+      "target_share": 0.05
+    },
+    {
+      "world": "inverse_square,eps=0.018545",
+      "law": "inverse_square",
+      "eps": 0.018545,
+      "D_symmetry": 49974.02783515362,
+      "symmetry_identifiable": true,
+      "D_law": 229227.51256276033,
+      "law_identifiable": true,
+      "se": {
+        "k": 6.0829150646750875e-05,
+        "eps": 8.236323795027289e-05
+      },
+      "parameters_identifiable": true,
+      "fraction_observed": 1.0,
+      "rho_max_reached": 2.9998797519914193,
+      "effective_strength": 0.49931718379729495,
+      "share_p95": 0.2793763971616496,
+      "seconds": 121.2,
+      "target_share": 0.5
+    },
+    {
+      "world": "linear,eps=0.0",
+      "law": "linear",
+      "eps": 0.0,
+      "D_law": 368118646.8729304,
+      "law_identifiable": true,
+      "se": {
+        "k": 0.00022784893980986782,
+        "eps": 0.00032222706177738384
+      },
+      "parameters_identifiable": true,
+      "fraction_observed": 1.0,
+      "seconds": 6.2,
+      "target_share": 0.0
+    },
+    {
+      "world": "linear,eps=0.05",
+      "law": "linear",
+      "eps": 0.05,
+      "D_symmetry": 23150.311342720175,
+      "symmetry_identifiable": true,
+      "D_law": 376206312.1654094,
+      "law_identifiable": true,
+      "se": {
+        "k": 0.0002278489399343122,
+        "eps": 0.00033642634163155775
+      },
+      "parameters_identifiable": true,
+      "fraction_observed": 1.0,
+      "rho_max_reached": 2.2624290057748206,
+      "effective_strength": 0.049999999998953826,
+      "share_p95": 0.049830916933718834,
+      "seconds": 35.9,
+      "target_share": 0.05
+    },
+    {
+      "world": "linear,eps=0.5",
+      "law": "linear",
+      "eps": 0.5,
+      "D_symmetry": 1750502.135298923,
+      "symmetry_identifiable": true,
+      "D_law": 142211682.92847538,
+      "law_identifiable": true,
+      "se": {
+        "k": 0.00022784893928412965,
+        "eps": 0.00045020592805617755
+      },
+      "parameters_identifiable": true,
+      "fraction_observed": 1.0,
+      "rho_max_reached": 2.253738991847005,
+      "effective_strength": 0.4999999999776388,
+      "share_p95": 0.49805612624330703,
+      "seconds": 57.7,
+      "target_share": 0.5
+    },
+    {
+      "world": "fractional,p=2.37,eps=0.0",
+      "law": "fractional",
+      "eps": 0.0,
+      "D_law": 2385656.5677081035,
+      "law_identifiable": true,
+      "se": {
+        "k": 8.064612463286757e-05,
+        "p": 0.00011491845503329671,
+        "eps": 4.963226479594008e-05
+      },
+      "parameters_identifiable": true,
+      "fraction_observed": 1.0,
+      "seconds": 5.8,
+      "target_share": 0.0
+    },
+    {
+      "world": "fractional,p=2.37,eps=0.001239",
+      "law": "fractional",
+      "eps": 0.001239,
+      "D_symmetry": 616.9278674515188,
+      "symmetry_identifiable": true,
+      "D_law": 2378457.16365072,
+      "law_identifiable": true,
+      "se": {
+        "k": 8.068821280128439e-05,
+        "p": 0.00011493599747829679,
+        "eps": 4.995842627129255e-05
+      },
+      "parameters_identifiable": true,
+      "fraction_observed": 1.0,
+      "rho_max_reached": 2.999954610648954,
+      "effective_strength": 0.05005967735338932,
+      "share_p95": 0.027303853240678518,
+      "seconds": 36.1,
+      "target_share": 0.05
+    },
+    {
+      "world": "fractional,p=2.37,eps=0.012392",
+      "law": "fractional",
+      "eps": 0.012392,
+      "D_symmetry": 56711.67319798397,
+      "symmetry_identifiable": true,
+      "D_law": 2354131.907208537,
+      "law_identifiable": true,
+      "se": {
+        "k": 8.095749410312124e-05,
+        "p": 0.00011484978172193303,
+        "eps": 5.2529839504178194e-05
+      },
+      "parameters_identifiable": true,
+      "fraction_observed": 1.0,
+      "rho_max_reached": 2.999996934742275,
+      "effective_strength": 0.49974955636223606,
+      "share_p95": 0.25744354099207656,
+      "seconds": 31.8,
+      "target_share": 0.5
+    },
+    {
+      "world": "screened,lam=1.0,eps=0.0",
+      "law": "screened",
+      "eps": 0.0,
+      "D_law": 4374841.590553984,
+      "law_identifiable": true,
+      "se": {
+        "k": 0.00014219434199924753,
+        "lam": 0.0001871256385989081,
+        "eps": 1.9827232111602618e-05
+      },
+      "parameters_identifiable": true,
+      "fraction_observed": 1.0,
+      "seconds": 13.8,
+      "target_share": 0.0
+    },
+    {
+      "world": "screened,lam=1.0,eps=9.2e-05",
+      "law": "screened",
+      "eps": 9.2e-05,
+      "D_symmetry": 21.40706985901863,
+      "symmetry_identifiable": false,
+      "D_law": 4375040.357387287,
+      "law_identifiable": true,
+      "se": {
+        "k": 0.00014218126791999133,
+        "lam": 0.00018712842343294894,
+        "eps": 1.9887485814355112e-05
+      },
+      "parameters_identifiable": false,
+      "fraction_observed": 1.0,
+      "rho_max_reached": 2.9999719156664586,
+      "effective_strength": 0.04970536243276512,
+      "share_p95": 0.023515048140169033,
+      "seconds": 44.7,
+      "target_share": 0.05
+    },
+    {
+      "world": "screened,lam=1.0,eps=0.000923",
+      "law": "screened",
+      "eps": 0.000923,
+      "D_symmetry": 2045.901865183317,
+      "symmetry_identifiable": true,
+      "D_law": 4377261.291128726,
+      "law_identifiable": true,
+      "se": {
+        "k": 0.00014203862214392862,
+        "lam": 0.00018705926710581696,
+        "eps": 2.0344836486103003e-05
+      },
+      "parameters_identifiable": true,
+      "fraction_observed": 1.0,
+      "rho_max_reached": 2.999930280223881,
+      "effective_strength": 0.49878255455981174,
+      "share_p95": 0.2370684701577714,
+      "seconds": 44.3,
+      "target_share": 0.5
+    }
+  ]
+}
