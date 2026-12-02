@@ -2,7 +2,7 @@
 
 Nov 29, 2026 · @Caleb Oki
 
-Design and research plan. Part 1 is the study design, preregistered on OSF on Dec 1, 2026 (osf.io/2rsqu) before any agent session; changes to it are recorded as amendments. Part 2 is the working plan and changes as the project moves.
+Design and research plan. Part 1 is the study design, preregistered on OSF before any agent session: first on Dec 1, 2026 (osf.io/2rsqu, later removed by OSF), then resubmitted with the same files on Dec 2, 2026 (osf.io/yv8ze). Changes to it are recorded as amendments. Part 2 is the working plan and changes as the project moves.
 
 # Part 1: Study design (preregistration)
 
@@ -217,7 +217,7 @@ The compressed plan ships a pilot report and the code by Dec 4, one day before t
 
 &#91;embedded content: proposed milestones · Nov 2026 to Feb 2027\]
 
-Each day has one job, so a slip shows at once. The preregistration is posted on Dec 1, after the identifiability check and before any pilot run. The Dec 4 release is a pilot report on Baseline, Assume, Falsify Prompt and Falsify Tool with Gemini Flash, plus the preregistered full study and frontier protocol.
+Each day has one job, so a slip shows at once. The preregistration is posted on Dec 1, after the identifiability check and before any pilot run. The Dec 4 release is a pilot report on Baseline, Assume, Falsify Prompt and Falsify Tool with Gemini 3.5 Flash Lite and the Kaggle model, plus the preregistered full study and frontier protocol. At 500 requests a day the Flash Lite grid takes about four days, so seed 1 runs first across all 24 world and setup combinations, and the remaining seeds finish after Dec 4.
 
 Moving after Dec 4: the Detect and Seek setups, the weak model if Kaggle runs late, the full study, the replication set and frontier runs. Their dates are set at the pilot decision. The Perplexity application goes in by Dec 5 whether or not the pilot finishes.
 
@@ -251,7 +251,7 @@ The pilot and full study cost $0 in cash; frontier models enter only through cre
 
 | Resource | Used for | Limit to watch |
 | --- | --- | --- |
-| Gemini API, free tier | The capable model in every setup | Per model request and token caps shown live in AI Studio. Free tier data is used to improve Google products, which is harmless for synthetic worlds. |
+| Gemini API, free tier | The capable model, Gemini 3.5 Flash Lite: 15 requests per minute, 250K tokens per minute and 500 requests per day, about 15 to 20 sessions a day. Gemini 3.8 Flash allows only 20 requests per day. | Per model request and token caps shown live in AI Studio. Free tier data is used to improve Google products, which is harmless for synthetic worlds. |
 | Kaggle notebooks | The weak model via vLLM with fixed seeds; training the Detect setup's small networks | Weekly GPU quota shown in account settings, and 12 hour sessions |
 | Claude Pro, through Claude Code | Writing the harness, worlds, tools, tests and analysis | Five hour and weekly usage limits, shared with the Claude app |
 | ChatGPT Plus | Design review and a second opinion on drafts | Plan limits |
@@ -263,7 +263,7 @@ The pilot and full study cost $0 in cash; frontier models enter only through cre
 
 Everything the application needs lands by Dec 4; the full study follows on its own schedule.
 
-- [x] Part 1 preregistered on OSF on Dec 1, 2026, before any agent session: [osf.io/2rsqu](https://osf.io/2rsqu)
+- [x] Part 1 preregistered on OSF before any agent session: [osf.io/yv8ze](https://osf.io/yv8ze) (Dec 2, 2026), resubmitting the Dec 1 registration osf.io/2rsqu with the same files after OSF removed it
 - [ ] Pilot report as a PDF and the code on GitHub, by Dec 4, 2026
 - [ ] Perplexity Frontier Research application, linking the pilot report, code, preregistration and the verdict stability repo, by Dec 5, 2026; not contingent on the pilot finishing
 - [ ] arXiv submission of the pilot report, once an endorsement is in place
@@ -305,6 +305,9 @@ Any change to Part 1 after it is posted to OSF goes here as a dated row, newest 
 
 | Date | Change | Reason |
 | --- | --- | --- |
+| 2026-12-02 | Capable model changed from Gemini 3.8 Flash to Gemini 3.5 Flash Lite, before any agent session. | The free tier allows 20 requests per day for 3.8 Flash, about one session per day, against 500 for 3.5 Flash Lite. |
+| 2026-12-02 | Implementation clarifications: up to two format retries per round, and observations reported to four decimal places. Details in AMENDMENTS.md in the code repository. | A correctable interface mistake should not end a session; rounding below the noise level shortens prompts without losing information. |
+| 2026-12-02 | Preregistration resubmitted with the same files as osf.io/yv8ze, after OSF removed the Dec 1 registration osf.io/2rsqu. | Keep a public, timestamped registration dated before any agent session. |
 | 2026-11-30 | Own simulator (symworlds) replaces the DiscoverPhysics engine. Budget, noise (σ = 0.01), speed cap (1.2), duration (10) and detector radius (ρ = 3) fixed. Pilot ε set per law by effective strength (0, 5%, 50%), replacing 0, 0.1, 0.3. Identifiability check run. ε scored for presence only at the 5% strength. | Test particles in a fixed field need no N body engine. The provisional ε values were far too strong to be subtle. |
 | 2026-11-29 | Revised after external review: Assume redefined as a prior; Falsify split into Prompt and Tool; Seek added for the full study; ASF formalized with rotations and reflections only; ε made dimensionless with effective strength; H2 split into canonical attraction and false symmetry; H2c made a non inferiority test; H3 made exploratory; pilot made exploratory; identifiability check extended to law and parameters; preregistration moved to Dec 1 | Remove confounds and make the pilot's claims match its sample size |
 | 2026-11-29 | Timeline compressed to a pilot report and code release by Dec 4 | Release before the Perplexity priority deadline |

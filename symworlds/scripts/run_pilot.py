@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from symworlds.agent.loop import run_session
-from symworlds.agent.provider import (ChatProvider, DeadlineReached, GEMINI_MODEL, InfrastructureError,
+from symworlds.agent.provider import (ChatProvider, DeadlineReached, GEMINI_URL, InfrastructureError,
                                       Limits, QuotaPause, check_deadline, generated_tokens, timestamp, wait_until)
 from symworlds.agent.scripted import Scripted
 from symworlds.agent.session_log import session_path
@@ -66,13 +66,13 @@ def session_usage(path):
                 reported_reasoning_effort=efforts or None)
 
 
-def propose_pilot_budget(path, sessions):
+def propose_pilot_budget(path, sessions, model):
     """Record the observed maximum for review, without altering the runner's pilot cap."""
     maximum = max(s["generated_tokens"] for s in sessions)
     finished = sum(s["status"] == "complete" for s in sessions)
     truncated = sum(len(s["truncated_replies"]) for s in sessions)
     row = (f"| {date.today().isoformat()} | Pending Caleb's approval | {maximum} generated tokens "
-           f"per pilot session across all setups | Maximum across five Gemini calibration sessions "
+           f"per pilot session across all setups | Maximum across five {model} calibration sessions "
            f"with seed 101. {finished} final submissions and {truncated} truncated replies. |")
     if not maximum:
         print("No generated tokens recorded. A pilot budget cannot be estimated.")
@@ -115,13 +115,18 @@ def run_grid(args, provider):
     calibration = []
     print(f"{args.model} {args.tag}, {len(plan)} sessions, {DECODING}, session budget {budget}",
           flush=True)
+    gemini = (args.model.startswith("gemini-") and
+              (args.base_url is None or args.base_url.rstrip("/") == GEMINI_URL.rstrip("/")))
     if not args.dry_run and provider is None:
-        if args.model == GEMINI_MODEL:
+        if gemini:
             if not all((args.rpm, args.tpm, args.rpd)):
                 raise ValueError("Supply --rpm, --tpm and --rpd from the free project's AI Studio limits")
             if not os.environ.get("GEMINI_API_KEY"):
                 raise ValueError("Set GEMINI_API_KEY for the free project")
-            provider = ChatProvider.gemini_free(args.ledger, Limits(args.rpm, args.tpm, args.rpd))
+            if "/" in args.model or "\\" in args.model:
+                raise ValueError("Use a bare Gemini model ID")
+            ledger = args.ledger or ROOT / f"quota.sqlite.{args.model}"
+            provider = ChatProvider.gemini_free(ledger, Limits(args.rpm, args.tpm, args.rpd), model=args.model)
         elif args.model.startswith("scripted_"):
             mode = args.model.removeprefix("scripted_")
             if mode not in ("oracle", "asf", "newton", "missing", "invalid_json", "timeout", "over_budget"):
@@ -163,21 +168,21 @@ def run_grid(args, provider):
                 wait_until(wake_at, f"{reason} ({path})", args.deadline)
         summary = {**result, **session_usage(path)}
         print(json.dumps(summary), flush=True)
-        if args.tag == "calibration" and args.model == GEMINI_MODEL and seeds == [101] and i <= 5:
+        if args.tag == "calibration" and gemini and seeds == [101] and i <= 5:
             calibration.append(summary)
             if len(calibration) == 5:
-                propose_pilot_budget(ROOT.parent / "AMENDMENTS.md", calibration)
+                propose_pilot_budget(ROOT.parent / "AMENDMENTS.md", calibration, args.model)
     return 0
 
 
 def parser():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--model", default=GEMINI_MODEL)
+    p.add_argument("--model", default="gemini-3.5-flash-lite", help="Model ID sent to the provider (default: %(default)s)")
     p.add_argument("--tag", required=True, choices=["calibration", "pilot"])
     p.add_argument("--seeds", type=int, nargs="+", help="Defaults to 101 for calibration and 1 2 3 for pilot")
     p.add_argument("--limit", type=int, help="Use the first N grid entries, including completed sessions")
     p.add_argument("--root", type=Path, default=ROOT / "runs")
-    p.add_argument("--ledger", type=Path, default=ROOT / "quota.sqlite")
+    p.add_argument("--ledger", type=Path, help="Gemini quota database (defaults to a separate ledger per model)")
     for flag in ("rpm", "tpm", "rpd"):
         p.add_argument("--" + flag, type=int, default=os.environ.get("GEMINI_" + flag.upper()))
     p.add_argument("--base-url", help="OpenAI compatible vLLM base URL")

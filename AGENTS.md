@@ -23,7 +23,7 @@ Central laws: inverse square f = -rho^-2 and linear f = -rho (canonical); fracti
 ## Hard rules
 
 1. **Do not change Part 1 decisions silently.** Any deviation from the registered design goes in `AMENDMENTS.md` (create it) as a dated row with the change and the reason, and Caleb must approve it first.
-2. **Zero cash cost.** Models: Gemini 3.8 Flash on the free API tier (capable model) and Gemma 4 or Qwen3.5 9B served with vLLM on Kaggle (weak model). No paid APIs. Caleb supplies the Gemini key via the environment variable `GEMINI_API_KEY`; never hard code or commit keys.
+2. **Zero cash cost.** Models: Gemini 3.5 Flash Lite on the free API tier (capable model) and Gemma 4 or Qwen3.5 9B served with vLLM on Kaggle (weak model). No paid APIs. Caleb supplies the Gemini key via the environment variable `GEMINI_API_KEY`; never hard code or commit keys.
 3. **Calibration runs are never pooled with the pilot.** The first sessions used to measure tokens are tagged `calibration` and stored separately.
 4. **Rate limits and retries live in a separate provider layer.** Experiment code must be identical for every model, free or frontier.
 5. **Log everything:** every prompt, response, token count, simulator seed, software and model version, and decoding settings.
@@ -78,7 +78,7 @@ All share one prompt skeleton, one model and one budget; only the setup paragrap
 ## What to build next (priority order)
 
 ### 1. Agent loop (`symworlds/agent/`)
-- Provider layer with an OpenAI compatible chat client. Gemini offers an OpenAI compatible endpoint; verify the current base URL and the exact Gemini 3.8 Flash model ID in Google's docs before use. vLLM serves the same API. Retries, backoff and daily request budgeting live here only.
+- Provider layer with an OpenAI compatible chat client. Gemini offers an OpenAI compatible endpoint; verify the current base URL and the exact Gemini 3.5 Flash Lite model ID in Google's docs before use. vLLM serves the same API. Retries, backoff and daily request budgeting live here only.
 - Tools exposed to the model as JSON function calls: `observe(states0, times)`, `asf_test(states0, times, kind, angle)` (Falsify Tool only), `submit(...)`. Budget errors are returned to the agent as messages, not crashes.
 - **Every round, including round 0 before any data,** the agent must emit a structured hypothesis: radial force law as a SymPy parsable expression in `r`, an optional extra force term as two SymPy expressions `Fx(x, y)` and `Fy(x, y)`, declared symmetries (rotation, reflection_x, reflection_y) and declared conserved quantities (energy, angular_momentum).
 - Final submission: the same structure plus a short explanation.

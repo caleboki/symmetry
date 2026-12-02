@@ -13,9 +13,9 @@ WORLDS = [
 
 
 def grid(seeds):
-    """Cycle the setups so even a five session calibration exercises all four."""
+    """Complete all 24 combinations per seed in ascending seed order."""
     setups = list(SETUPS)
-    for seed in seeds:
+    for seed in sorted(seeds):
         for offset in range(len(setups)):
             for i, (world, strength) in enumerate(WORLDS):
                 yield world, strength, setups[(i + offset) % len(setups)], seed

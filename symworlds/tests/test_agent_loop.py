@@ -135,9 +135,10 @@ def test_thinking_charged_to_remaining_budget(tmp_path):
 
 def test_signed_assistant_history_survives_format_retry_and_resume(tmp_path):
     import httpx
-    from symworlds.agent.provider import ChatProvider, GEMINI_MODEL, GEMINI_URL
+    from symworlds.agent.provider import ChatProvider, GEMINI_URL
     from symworlds.agent.scripted import power_submission
 
+    model = "gemini-3.5-flash-lite"
     replies = []
     retry_messages = None
 
@@ -169,13 +170,13 @@ def test_signed_assistant_history_survives_format_retry_and_resume(tmp_path):
             calls.append({"id": "parallel", "type": "function", "function": fn})
         message = {"role": "assistant", "content": None, "tool_calls": calls}
         replies.append(message)
-        return httpx.Response(200, json={"model": GEMINI_MODEL,
+        return httpx.Response(200, json={"model": model,
             "choices": [{"message": message, "finish_reason": "tool_calls"}],
             "usage": {"prompt_tokens": 9, "completion_tokens": 4, "total_tokens": 13}})
 
     def run():
         with httpx.Client(transport=httpx.MockTransport(handle)) as client:
-            provider = ChatProvider(GEMINI_URL, GEMINI_MODEL, client=client)
+            provider = ChatProvider(GEMINI_URL, model, client=client)
             return run_session(provider, World("linear"), "baseline", 101, "calibration",
                                root=tmp_path, decoding={"max_tokens": 100}, token_budget=1000)
 

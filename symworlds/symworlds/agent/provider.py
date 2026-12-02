@@ -12,7 +12,6 @@ from zoneinfo import ZoneInfo
 import httpx
 
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
-GEMINI_MODEL = "gemini-3.8-flash"
 
 
 class InfrastructureError(Exception):
@@ -142,8 +141,8 @@ class ChatProvider:
         self.client = client or httpx.Client(timeout=90)
 
     @classmethod
-    def gemini_free(cls, ledger, limits):
-        return cls(GEMINI_URL, GEMINI_MODEL, os.environ["GEMINI_API_KEY"], Quota(ledger, limits))
+    def gemini_free(cls, ledger, limits, *, model):
+        return cls(GEMINI_URL, model, os.environ["GEMINI_API_KEY"], Quota(ledger, limits))
 
     def complete(self, messages, tools, decoding, audit):
         payload = dict(model=self.model, messages=messages, tools=tools, **decoding)

@@ -87,7 +87,7 @@ print(score_session(path, strength=0.5))
 ```
 
 The token settings above are for the scripted example. For Gemini, use
-`ChatProvider.gemini_free(ledger, limits)` with a free project, its key in
+`ChatProvider.gemini_free(ledger, limits, model=model_id)` with a free project, its key in
 `GEMINI_API_KEY` and its AI Studio request and token limits. Use one SQLite ledger for
 that project and model across setups and run tags. For vLLM, use
 `ChatProvider(base_url, model)`. Call `run_session` again with the same configuration
@@ -111,7 +111,7 @@ Preview the first five calibration sessions with:
 python scripts/run_pilot.py --tag calibration --seeds 101 --limit 5 --dry-run
 ```
 
-The preview needs no key. The calibration proposal uses Gemini 3.8 Flash,
+The preview needs no key. The calibration proposal uses Gemini 3.5 Flash Lite,
 temperature 1.0, a limit of 4096 generated tokens per response, and 131072 per calibration
 session. Each request uses at most the remaining allowance. Other decoding fields
 use provider defaults. Gemini accounting preserves the raw usage and budgets the
@@ -122,7 +122,7 @@ completion tokens.
 After approval, the live runner uses the same arguments with the preview flag
 removed. Supply the free project's limits with `--rpm`, `--tpm` and `--rpd`
 or the environment variables `GEMINI_RPM`, `GEMINI_TPM` and `GEMINI_RPD`.
-Calibration defaults to seed 101. The pilot defaults to seeds 1, 2 and 3. The limit selects a stable prefix of the grid,
+Calibration defaults to seed 101. The pilot completes all 24 world and setup combinations for seed 1, then repeats the grid for seeds 2 and 3. The limit selects a stable prefix of the grid,
 including completed sessions. Repeating the command after a quota reset resumes
 the same selection. Each progress record distinguishes raw prompt and completion
 usage from generated tokens charged to the session allowance. It reports the
@@ -132,12 +132,12 @@ Gemini calibration session the runner writes the maximum observed session usage
 as a proposed uniform pilot budget in `AMENDMENTS.md` for Caleb to approve.
 
 For unattended calibration on macOS, run this from the repository root with
-`GEMINI_API_KEY` set and the three placeholders replaced by the free project limits.
+`GEMINI_API_KEY` set and the free project limits shown below.
 
 ```sh
 caffeinate -i .venv/bin/python symworlds/scripts/run_pilot.py \
-  --model gemini-3.8-flash --tag calibration --seeds 101 --limit 5 \
-  --rpm '<RPM>' --tpm '<TPM>' --rpd '<RPD>' --keep-going
+  --model gemini-3.5-flash-lite --tag calibration --seeds 101 --limit 5 \
+  --rpm 15 --tpm 250000 --rpd 500 --keep-going
 ```
 
 An HTTP 503 triggers up to four retries after waits of 30, 60, 120 and 300 seconds.
@@ -154,7 +154,7 @@ Repeat the command with a later cutoff to resume.
 Analyze a single model and tag with:
 
 ```sh
-python scripts/analyze.py --model gemini-3.8-flash --tag pilot
+python scripts/analyze.py --model gemini-3.5-flash-lite --tag pilot
 ```
 
 The JSON report contains per session results, setup totals, means, denominators,

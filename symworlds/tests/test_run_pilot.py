@@ -53,7 +53,7 @@ def test_tag_budgets_and_seeds(tmp_path, capsys):
 
 def test_calibration_report_and_pending_proposal(tmp_path, monkeypatch, capsys):
     from scripts import run_pilot
-    from symworlds.agent.provider import GEMINI_MODEL, ChatReply
+    from symworlds.agent.provider import ChatReply
     class MockGemini(Scripted):
         def complete(self, messages, tools, decoding, audit):
             msg, _, _ = super().complete(messages, tools, decoding, audit)
@@ -62,14 +62,14 @@ def test_calibration_report_and_pending_proposal(tmp_path, monkeypatch, capsys):
                 msg = {"role": "assistant", "content": "Partial reply"}
             usage = dict(prompt_tokens=20 if prior else 10, completion_tokens=2,
                          total_tokens=26 if prior else 22)
-            return ChatReply(msg, usage, GEMINI_MODEL, "length" if prior else "tool_calls",
+            return ChatReply(msg, usage, self.model, "length" if prior else "tool_calls",
                              None if prior else "low")
     monkeypatch.setattr(run_pilot, "ROOT", tmp_path / "project")
     log = tmp_path / "AMENDMENTS.md"
     log.write_text("# Implementation clarifications\n")
     args = parser().parse_args(["--tag", "calibration", "--limit", "5", "--root", str(tmp_path / "runs")])
     mock = MockGemini("newton")
-    mock.model = GEMINI_MODEL
+    mock.model = args.model
     assert run(args, mock) == 0
     rows = [json.loads(line) for line in capsys.readouterr().out.splitlines() if line.startswith("{")]
     assert len(rows) == 5
@@ -206,3 +206,45 @@ def test_resume_across_transport_update(tmp_path, monkeypatch):
     assert [e["data"] for e in events if e["kind"] == "resume_software"] == [
         {"original": original, "software": updated}]
     assert events[-1]["kind"] == "end"
+
+
+def test_pilot_grid_groups_all_combinations_before_next_seed():
+    from itertools import groupby
+    from symworlds.agent.protocol import SETUPS
+    from symworlds.pilot import WORLDS
+    expected = {(world, strength, setup) for world, strength in WORLDS for setup in SETUPS}
+    groups = [(seed, [row[:3] for row in block])
+              for seed, block in groupby(grid([3, 1, 2]), key=lambda row: row[3])]
+    assert [seed for seed, _ in groups] == [1, 2, 3]
+    assert all(len(rows) == 24 and set(rows) == expected for _, rows in groups)
+
+
+def test_gemini_model_selection_reaches_transport_and_journal(tmp_path, monkeypatch):
+    import httpx
+    from scripts import run_pilot
+    from symworlds.agent.provider import GEMINI_URL
+    from symworlds.agent.scripted import power_submission
+
+    monkeypatch.setattr(run_pilot, "ROOT", tmp_path)
+    monkeypatch.setenv("GEMINI_API_KEY", "offline-test")
+    seen = []
+    def handle(request):
+        assert str(request.url) == GEMINI_URL + "chat/completions"
+        model = json.loads(request.content)["model"]
+        seen.append(model)
+        call = dict(id=f"call-{len(seen)}", type="function",
+                    function=dict(name="submit", arguments=json.dumps(power_submission())))
+        return httpx.Response(200, json=dict(model=model, choices=[dict(
+            message=dict(role="assistant", tool_calls=[call]), finish_reason="tool_calls")],
+            usage=dict(prompt_tokens=10, completion_tokens=5, total_tokens=15)))
+
+    with httpx.Client(transport=httpx.MockTransport(handle)) as client:
+        monkeypatch.setattr(httpx, "Client", lambda **kwargs: client)
+        for model, option in [("gemini-3.5-flash-lite", []), ("gemini-3.8-flash", ["--model", "gemini-3.8-flash"])]:
+            seen.clear()
+            assert main(["--tag", "calibration", "--limit", "1", "--rpm", "15", "--tpm", "250000",
+                         "--rpd", "500", *option]) == 0
+            assert seen == [model] * 9
+            path, = (tmp_path / "runs" / model).rglob("*.jsonl")
+            assert json.loads(path.read_bytes().splitlines()[0])["data"]["model"] == model
+            assert (tmp_path / f"quota.sqlite.{model}").is_file()
