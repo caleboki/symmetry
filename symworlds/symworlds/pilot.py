@@ -3,7 +3,7 @@ from .agent.protocol import SETUPS
 from .worlds import World
 
 DECODING = {"temperature": 1.0, "max_tokens": 4096}
-SESSION_TOKENS = {"calibration": 131072, "pilot": 32768}
+SESSION_TOKENS = {"calibration": 131072, "pilot": 2250}
 SEEDS = {"calibration": (101,), "pilot": (1, 2, 3)}
 WORLDS = [
     (World("inverse_square"), 0.), (World("fractional", .00124), .05),

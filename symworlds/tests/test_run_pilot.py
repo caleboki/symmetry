@@ -37,7 +37,7 @@ def test_thinking_accounting_conventions():
 
 def test_tag_budgets_and_seeds(tmp_path, capsys):
     import pytest
-    for tag, seed, budget in [("calibration", 101, 131072), ("pilot", 1, 32768)]:
+    for tag, seed, budget in [("calibration", 101, 131072), ("pilot", 1, 2250)]:
         args = ["--tag", tag, "--root", str(tmp_path), "--model", "scripted_newton"]
         assert main(args + ["--limit", "1"]) == 0
         path, = tmp_path.glob(f"*/{tag}/*/*/seed*.jsonl")

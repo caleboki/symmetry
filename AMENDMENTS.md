@@ -10,3 +10,9 @@
 | Date | Amendment |
 | --- | --- |
 | 2026-12-02 | Capable model changed from Gemini 3.8 Flash to Gemini 3.5 Flash Lite before any agent session, because the free tier allows 20 requests per day for 3.8 Flash (about one session per day) against 500 for 3.5 Flash Lite. |
+
+## Proposed pilot budget
+
+| Date | Status | Proposal | Evidence |
+| --- | --- | --- | --- |
+| 2026-12-02 | Approved by Caleb | 2250 generated tokens per pilot session across all setups (1.5 × the calibration maximum of 1468, rounded up, as the registered plan specifies) | Maximum across five gemini-3.5-flash-lite calibration sessions with seed 101. 5 final submissions and 0 truncated replies. |
