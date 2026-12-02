@@ -12,7 +12,7 @@ from jsonschema import ValidationError, validate
 
 from ..simulator import Lab
 from .protocol import SCHEMAS, prompt, tools_for, validate_submission
-from .provider import InfrastructureError, generated_tokens
+from .provider import InfrastructureError, check_deadline, generated_tokens
 from .session_log import journal, session_path
 from .tools import experiment
 
@@ -41,6 +41,12 @@ def code_version():
     return digest.hexdigest()
 
 
+def replay_version(software):
+    """Only explicitly verified transport revisions share a replay identity."""
+    versions = json.loads(Path(__file__).with_name("replay_versions.json").read_text())
+    return versions.get(software, software)
+
+
 def parse_calls(calls, index, setup):
     if not calls:
         raise ValueError("Use a tool call to act or submit your hypothesis.")
@@ -63,7 +69,7 @@ def parse_calls(calls, index, setup):
     return decoded
 
 
-def run_session(provider, world, setup, seed, tag, *, root="runs", decoding, token_budget):
+def run_session(provider, world, setup, seed, tag, *, root="runs", decoding, token_budget, deadline=None):
     """token_budget is the shared session completion allowance, including reasoning tokens."""
     if not isinstance(token_budget, int) or token_budget < 1 or decoding.get("max_tokens", 0) < 1:
         raise ValueError("Supply positive session and per response token limits")
@@ -81,7 +87,14 @@ def run_session(provider, world, setup, seed, tag, *, root="runs", decoding, tok
         if not events:
             append("session", config)
         elif events[0]["data"] != config:
-            raise ValueError("Session configuration or software version differs from journal")
+            original = events[0]["data"]
+            previous = original["software"]
+            if (dict(config, software=previous) != original
+                    or replay_version(config["software"]) != replay_version(previous)):
+                raise ValueError("Session configuration or software version differs from journal")
+            if events[-1]["kind"] != "end" and not any(
+                    e["kind"] == "resume_software" and e["data"]["software"] == config["software"] for e in events):
+                append("resume_software", {"software": config["software"], "original": previous})
         messages = [{"role": "system", "content": system}, round_message(0, 0)]
         index, spent = 0, 0
         pending = None
@@ -123,6 +136,7 @@ def run_session(provider, world, setup, seed, tag, *, root="runs", decoding, tok
             if error_counts[index] > 2:
                 return finish(last_failure)
             if pending is None:
+                check_deadline(deadline)
                 if spent >= token_budget:
                     return finish("missing_submission")
                 settings = dict(decoding, max_tokens=min(decoding["max_tokens"], token_budget - spent))

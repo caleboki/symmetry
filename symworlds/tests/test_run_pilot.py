@@ -85,3 +85,124 @@ def test_calibration_report_and_pending_proposal(tmp_path, monkeypatch, capsys):
     original = log.read_text()
     assert "Pending Caleb's approval | 114 generated tokens" in original
     assert run(args, mock) == 0 and log.read_text() == original
+
+
+def test_keep_going_resumes_experiments_and_continues_grid(tmp_path, monkeypatch, capsys):
+    from symworlds.agent.provider import InfrastructureError
+
+    waits = []
+    monkeypatch.setattr("time.time", lambda: 1800000000 + sum(waits))
+    monkeypatch.setattr("time.sleep", waits.append)
+
+    class Observer(Scripted):
+        def complete(self, messages, tools, decoding, audit):
+            reply = super().complete(messages, tools, decoding, audit)
+            if messages[-1]["role"] == "user" and messages[-1]["content"].startswith("Round 1 of"):
+                call = reply.message["tool_calls"][0]
+                call["function"] = dict(name="observe", arguments='{"states0":[[1,0,0,1]],"times":[0,0.5]}')
+            return reply
+
+    class Unavailable(Observer):
+        failures = 0
+        def complete(self, messages, tools, decoding, audit):
+            import time
+            if messages[-1]["role"] == "tool" and "observations" in messages[-1]["content"] and self.failures < 4:
+                self.failures += 1
+                if self.failures == 3:
+                    raise QuotaPause(time.time() + 90)
+                raise InfrastructureError("scripted outage")
+            return super().complete(messages, tools, decoding, audit)
+
+    params = ["--tag", "calibration", "--model", "scripted_newton", "--limit", "2", "--keep-going"]
+    for directory, provider in [("control", Observer("newton")), ("resumed", Unavailable("newton"))]:
+        args = parser().parse_args(params + ["--root", str(tmp_path / directory)])
+        assert run(args, provider) == 0
+    assert waits == [600, 600, 90, 600]
+    output = capsys.readouterr().out
+    assert output.count("] Wait ") == output.count("] Resume:") == 4
+    controls = list((tmp_path / "control").rglob("*.jsonl"))
+    assert len(controls) == 2
+    interruptions = 0
+    for control in controls:
+        resumed = tmp_path / "resumed" / control.relative_to(tmp_path / "control")
+        science = []
+        for line in resumed.read_bytes().splitlines(keepends=True):
+            if json.loads(line)["kind"] == "interrupted":
+                # Each failed scripted request contributes an attempted prompt and an interruption.
+                assert json.loads(science.pop())["kind"] == "prompt"
+                interruptions += 1
+            else:
+                science.append(line)
+        assert b"".join(science) == control.read_bytes()
+        assert json.loads(science[-1])["data"]["calls_used"] == 1
+    assert interruptions == 4
+
+
+def test_deadline_caps_outage_wait(tmp_path, monkeypatch, capsys):
+    waits = []
+    monkeypatch.setattr("time.time", lambda: 1800000000 + sum(waits))
+    monkeypatch.setattr("time.sleep", waits.append)
+    class Offline(Scripted):
+        def complete(self, *args):
+            raise QuotaPause(1800001000)
+    args = parser().parse_args(["--tag", "calibration", "--model", "scripted_newton", "--limit", "2",
+                                "--root", str(tmp_path), "--keep-going", "--deadline", "2027-01-15T08:01:00Z"])
+    assert args.deadline == 1800000060
+    assert run(args, Offline("newton")) == 124
+    assert waits == [60] and "] Resume:" not in capsys.readouterr().out
+    path, = tmp_path.rglob("*.jsonl")
+    assert json.loads(path.read_bytes().splitlines()[-1])["kind"] == "interrupted"
+    args.deadline = None
+    assert run(args) == 0
+
+
+def test_503_wait_stops_at_deadline(tmp_path, monkeypatch):
+    import httpx
+    from symworlds.agent.provider import ChatProvider
+    waits, requests = [], []
+    monkeypatch.setattr("time.time", lambda: 1800000000 + sum(waits))
+    monkeypatch.setattr("time.sleep", waits.append)
+    def handle(request):
+        requests.append(request)
+        return httpx.Response(503)
+    args = parser().parse_args(["--tag", "pilot", "--model", "mock", "--limit", "1", "--root", str(tmp_path),
+                                "--keep-going", "--deadline", "2027-01-15T08:00:10Z"])
+    with httpx.Client(transport=httpx.MockTransport(handle)) as client:
+        assert run(args, ChatProvider("http://local", "mock", client=client)) == 124
+    assert waits == [10] and len(requests) == 1
+
+
+def test_resume_across_transport_update(tmp_path, monkeypatch):
+    from pathlib import Path
+
+    import pytest
+    from symworlds import World
+    from symworlds.agent import loop
+    from symworlds.agent.provider import InfrastructureError
+
+    # Simulate journals from the specific versions declared compatible with one another.
+    manifest = json.loads(Path(loop.__file__).with_name("replay_versions.json").read_text())
+    updated, original = next(iter(manifest.items()))
+    provider = Scripted("infrastructure")
+
+    def session(token_budget=20000):
+        return loop.run_session(provider, World("linear"), "baseline", 101, "calibration", root=tmp_path,
+                                decoding={"max_tokens": 4096}, token_budget=token_budget)
+
+    monkeypatch.setattr(loop, "code_version", lambda: original)
+    with pytest.raises(InfrastructureError):
+        session()
+    monkeypatch.setattr(loop, "code_version", lambda: "unverified version")
+    with pytest.raises(ValueError, match="differs"):
+        session()
+    monkeypatch.setattr(loop, "code_version", lambda: updated)
+    with pytest.raises(ValueError, match="differs"):
+        session(token_budget=8192)
+    assert session()["status"] == "complete"
+    assert session()["status"] == "complete"
+    path, = tmp_path.rglob("*.jsonl")
+    events = list(map(json.loads, path.read_bytes().splitlines()))
+    assert events[0]["data"]["software"] == original
+    assert [e["data"] for e in events if e["kind"] == "resume_software"] == [
+        {"original": original, "software": updated}]
+    assert events[-1]["kind"] == "end"

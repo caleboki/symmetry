@@ -152,7 +152,7 @@ def test_signed_assistant_history_survives_format_retry_and_resume(tmp_path):
             assert "error" in json.loads(messages[-1]["content"])
             if retry_messages is None:
                 retry_messages = messages
-                return httpx.Response(503, headers={"Retry-After": "120"})
+                return httpx.Response(429, headers={"Retry-After": "120"})
             assert messages == retry_messages
 
         name, args = "submit", power_submission()

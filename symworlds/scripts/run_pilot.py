@@ -4,14 +4,16 @@ import fcntl
 import json
 import os
 import sys
-from datetime import date, datetime, timezone
+import time
+from datetime import date, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from symworlds.agent.loop import run_session
-from symworlds.agent.provider import ChatProvider, GEMINI_MODEL, InfrastructureError, Limits, QuotaPause, generated_tokens
+from symworlds.agent.provider import (ChatProvider, DeadlineReached, GEMINI_MODEL, InfrastructureError,
+                                      Limits, QuotaPause, check_deadline, generated_tokens, timestamp, wait_until)
 from symworlds.agent.scripted import Scripted
 from symworlds.agent.session_log import session_path
 from symworlds.pilot import DECODING, SEEDS, SESSION_TOKENS, grid
@@ -86,7 +88,24 @@ def propose_pilot_budget(path, sessions):
     print(f"Proposed pilot budget: {maximum} generated tokens per session. See {path} for approval.")
 
 
+def parse_deadline(value):
+    try:
+        return datetime.fromisoformat(value).timestamp()
+    except (ValueError, OverflowError, OSError) as exc:
+        raise argparse.ArgumentTypeError("Use an ISO 8601 date and time, optionally with a UTC offset") from exc
+
+
 def run(args, provider=None):
+    try:
+        return run_grid(args, provider)
+    except DeadlineReached as exc:
+        print(f"[{timestamp(time.time())}] {exc}. Stopping with journal progress saved.", flush=True)
+        return 124
+
+
+def run_grid(args, provider):
+    if not args.dry_run:
+        check_deadline(args.deadline)
     seeds = args.seeds or list(SEEDS[args.tag])
     other_tag = "pilot" if args.tag == "calibration" else "calibration"
     if set(seeds).intersection(SEEDS[other_tag]):
@@ -112,23 +131,36 @@ def run(args, provider=None):
             provider = ChatProvider(args.base_url, args.model)
         else:
             raise ValueError("Supply --base-url for the vLLM server")
+    if isinstance(provider, ChatProvider):
+        provider.deadline = args.deadline
     for i, (world, strength, setup, seed) in enumerate(plan, 1):
         path = session_path(args.root, args.model, args.tag, world.label(), setup, seed)
         print(f"[{i}/{len(plan)}] {world.label()} strength={strength:g} {setup} seed={seed}", flush=True)
         if args.dry_run:
             continue
-        try:
-            result = run_session(provider, world, setup, seed, args.tag, root=args.root,
-                                 decoding=DECODING, token_budget=budget)
-        except QuotaPause as exc:
-            reset = datetime.fromtimestamp(exc.resume_at, timezone.utc).isoformat()
-            print(f"Quota pause until {reset}. Resume with the same arguments.", flush=True)
-            print(json.dumps(session_usage(path)), flush=True)
-            return 0
-        except InfrastructureError as exc:
-            print(f"Infrastructure interruption: {exc}", file=sys.stderr)
-            print(json.dumps(session_usage(path)), flush=True)
-            return 1
+        while True:
+            check_deadline(args.deadline)
+            try:
+                result = run_session(provider, world, setup, seed, args.tag, root=args.root,
+                                     decoding=DECODING, token_budget=budget, deadline=args.deadline)
+                break
+            except DeadlineReached:
+                print(json.dumps(session_usage(path)), flush=True)
+                raise
+            except InfrastructureError as exc:
+                if isinstance(exc, QuotaPause):
+                    wake_at = exc.resume_at
+                    reason = f"Quota pause until {timestamp(wake_at)}"
+                    exit_code = 0
+                else:
+                    wake_at = time.time() + 600
+                    reason = f"Infrastructure interruption: {exc}"
+                    exit_code = 1
+                print(json.dumps(session_usage(path)), flush=True)
+                if not args.keep_going:
+                    print(f"{reason}. Resume with the same arguments.", flush=True)
+                    return exit_code
+                wait_until(wake_at, f"{reason} ({path})", args.deadline)
         summary = {**result, **session_usage(path)}
         print(json.dumps(summary), flush=True)
         if args.tag == "calibration" and args.model == GEMINI_MODEL and seeds == [101] and i <= 5:
@@ -149,6 +181,9 @@ def parser():
     for flag in ("rpm", "tpm", "rpd"):
         p.add_argument("--" + flag, type=int, default=os.environ.get("GEMINI_" + flag.upper()))
     p.add_argument("--base-url", help="OpenAI compatible vLLM base URL")
+    p.add_argument("--keep-going", action="store_true", help="Resume interrupted sessions after waiting")
+    p.add_argument("--deadline", type=parse_deadline, metavar="ISO_DATETIME",
+                   help="Stop at this date and time (local time unless an offset is supplied), exit code 124")
     p.add_argument("--dry-run", action="store_true", help="Print selected sessions without contacting a provider")
     return p
 

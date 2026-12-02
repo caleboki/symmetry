@@ -131,6 +131,26 @@ reply numbers, and any reasoning effort reported by the provider. After the fift
 Gemini calibration session the runner writes the maximum observed session usage
 as a proposed uniform pilot budget in `AMENDMENTS.md` for Caleb to approve.
 
+For unattended calibration on macOS, run this from the repository root with
+`GEMINI_API_KEY` set and the three placeholders replaced by the free project limits.
+
+```sh
+caffeinate -i .venv/bin/python symworlds/scripts/run_pilot.py \
+  --model gemini-3.8-flash --tag calibration --seeds 101 --limit 5 \
+  --rpm '<RPM>' --tpm '<TPM>' --rpd '<RPD>' --keep-going
+```
+
+An HTTP 503 triggers up to four retries after waits of 30, 60, 120 and 300 seconds.
+The provider records these waits in the session journal. With `--keep-going`,
+the runner waits ten minutes after an infrastructure interruption or until the
+reset time after a quota pause, then resumes the same journal. Wait and resume
+messages include UTC timestamps. Agent failures retain their recorded outcomes.
+
+The optional `--deadline` accepts an ISO 8601 timestamp. A timestamp without an
+offset uses local time. Waits end at the cutoff, and the runner checks the deadline
+before starting another request or session. Deadline expiry exits with status 124.
+Repeat the command with a later cutoff to resume.
+
 Analyze a single model and tag with:
 
 ```sh

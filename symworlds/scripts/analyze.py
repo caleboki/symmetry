@@ -11,6 +11,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from symworlds.agent.loop import replay_version
 from symworlds.agent.protocol import SETUPS
 from symworlds.pilot import WORLDS
 from symworlds.scoring import pass3, score_session
@@ -36,7 +37,8 @@ def read_sessions(root, model, tag):
         config = json.loads(header)["data"]
         if (config["model"], config["tag"]) != (model, tag):
             raise ValueError(f"Journal header does not match its model and tag: {path}")
-        settings = [config[k] for k in ("decoding", "token_budget", "budget", "sigma", "software")]
+        settings = [config[k] for k in ("decoding", "token_budget", "budget", "sigma")]
+        settings.append(replay_version(config["software"]))
         if protocol is not None and protocol != settings:
             raise ValueError("Selected sessions use different protocol settings or software")
         protocol = settings

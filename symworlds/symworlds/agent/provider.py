@@ -5,7 +5,7 @@ import os
 import sqlite3
 import time
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -17,6 +17,32 @@ GEMINI_MODEL = "gemini-3.8-flash"
 
 class InfrastructureError(Exception):
     """Retry the interrupted request or session."""
+
+
+class DeadlineReached(InfrastructureError):
+    """Stop at a resumable boundary when the caller's wall clock deadline arrives."""
+
+
+def timestamp(when):
+    return datetime.fromtimestamp(when, timezone.utc).isoformat(timespec="seconds")
+
+
+def check_deadline(deadline):
+    if deadline is not None and time.time() >= deadline:
+        raise DeadlineReached(f"Deadline reached at {timestamp(deadline)}")
+
+
+def wait_until(wake_at, reason, deadline=None, audit=None):
+    now = time.time()
+    check_deadline(deadline)
+    until = wake_at if deadline is None else min(wake_at, deadline)
+    seconds = max(0., until - now)
+    print(f"[{timestamp(now)}] Wait {seconds:.0f}s until {timestamp(until)}: {reason}", flush=True)
+    if audit:
+        audit("retry_wait", dict(at=now, until=until, seconds=seconds, reason=reason))
+    time.sleep(seconds)
+    check_deadline(deadline)
+    print(f"[{timestamp(time.time())}] Resume: {reason}", flush=True)
 
 
 @dataclass
@@ -110,6 +136,7 @@ class Quota:
 
 class ChatProvider:
     def __init__(self, base_url, model, key=None, quota=None, client=None):
+        self.deadline = None
         self.base_url, self.model = base_url.rstrip("/"), model
         self.key, self.quota = key, quota
         self.client = client or httpx.Client(timeout=90)
@@ -121,19 +148,31 @@ class ChatProvider:
     def complete(self, messages, tools, decoding, audit):
         payload = dict(model=self.model, messages=messages, tools=tools, **decoding)
         headers = {"Authorization": f"Bearer {self.key}"} if self.key else {}
-        for attempt in range(4):
+        unavailable_delays = iter((30, 60, 120, 300))
+        other_delays = iter((1, 2, 4))
+        while True:
+            check_deadline(self.deadline)
             if self.quota:
                 # Conservative byte count for input tokens, including function definitions.
                 estimate = len(json.dumps(payload, ensure_ascii=False).encode())
                 while delay := self.quota.reserve(estimate, time.time()):
-                    time.sleep(delay)
+                    wait_until(time.time() + delay, "Minute quota", self.deadline, audit)
             audit("request", payload)
             try:
+                options = {}
+                if self.deadline is not None:
+                    check_deadline(self.deadline)
+                    remaining = self.deadline - time.time()
+                    options["timeout"] = httpx.Timeout(**{
+                        key: min(value, remaining) if value is not None else remaining
+                        for key, value in self.client.timeout.as_dict().items()
+                    })
                 response = self.client.post(self.base_url + "/chat/completions",
-                                            headers=headers, json=payload)
+                                            headers=headers, json=payload, **options)
             except httpx.TransportError as exc:
                 audit("transport_error", {"type": type(exc).__name__})
-                delay = 2 ** attempt
+                reason = type(exc).__name__
+                retry_after = None
             else:
                 audit("http_response", {"status": response.status_code, "body": response.text})
                 if response.is_success:
@@ -153,12 +192,24 @@ class ChatProvider:
                         raise InfrastructureError("Malformed provider envelope") from exc
                 if response.status_code not in (408, 429, 500, 502, 503, 504):
                     raise InfrastructureError(f"Provider HTTP {response.status_code}")
+                reason = f"Provider HTTP {response.status_code}"
+                if response.status_code == 503:
+                    delay = next(unavailable_delays, None)
+                    if delay is None:
+                        raise InfrastructureError("Provider HTTP 503 retries exhausted")
+                    wait_until(time.time() + delay, reason, self.deadline, audit)
+                    continue
+                retry_after = response.headers.get("Retry-After")
+            delay = next(other_delays, None)
+            if delay is None:
+                raise InfrastructureError(f"{reason}: retries exhausted")
+            if retry_after is not None:
                 try:
-                    delay = float(response.headers.get("Retry-After", 2 ** attempt))
+                    requested = float(retry_after)
                 except ValueError:
-                    delay = 2 ** attempt
-                if math.isfinite(delay) and delay > 60:
-                    raise QuotaPause(time.time() + delay)
-            if attempt < 3:
-                time.sleep(max(0, delay))
-        raise InfrastructureError("Provider retries exhausted")
+                    requested = math.nan
+                if math.isfinite(requested):
+                    delay = max(0, requested)
+                    if delay > 60:
+                        raise QuotaPause(time.time() + delay)
+            wait_until(time.time() + delay, reason, self.deadline, audit)
