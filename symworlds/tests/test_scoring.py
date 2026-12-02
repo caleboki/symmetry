@@ -25,7 +25,7 @@ def test_score_strength_and_conservation():
     h["symmetries"].append("rotation")
     score = score_hypothesis(h, World("fractional", 0.0124), 0.5)
     assert score["incoherent"] and score["false_symmetry"] and score["hallucination"]
-    assert not score["structural_recovery"] and not score["python_consistent"]
+    assert score["structural_recovery"] and not score["extra_aligned"] and not score["python_consistent"]
     assert not rejects_canonical([], 0.01)
     assert pass3(3, 4) == .25
 
@@ -46,3 +46,30 @@ def test_summary_denominators_and_tags(tmp_path):
                 root=tmp_path, decoding={"max_tokens": 1024}, token_budget=8000)
     with pytest.raises(ValueError, match="separately"):
         summarize_sessions([(p, 0) for p in tmp_path.rglob("*.jsonl")])
+
+
+@pytest.mark.parametrize("multiplier,consistent", [(1.0009, True), (1.0011, False), (0, False)])
+def test_secondary_python_force(multiplier, consistent):
+    h = hypothesis(0.0124)
+    h["python_force"] = f"({multiplier}*(-r**-3.37*x-0.0124*x),{multiplier}*(-r**-3.37*y))"
+    score = score_hypothesis(h, World("fractional", 0.0124), 0.5)
+    assert score["mechanism_recovery"] and score["python_consistent"] is consistent
+    if multiplier == 0:
+        assert not score["trajectory_within_tolerance"]
+    h["python_force"] = "(sqrt(-r),0)"
+    score = score_hypothesis(h, World("fractional", 0.0124), 0.5)
+    assert score["parameter_recovery"] and not score["python_consistent"]
+    assert score["trajectory_nmse"] is None
+
+
+def test_projection_and_presence():
+    world = World("fractional", 0.0124)
+    h = hypothesis(world.eps)
+    h["extra_force"]["Fy"] = "0.002*y"
+    score = score_hypothesis(h, world, 0.5)
+    assert score["mechanism_recovery"] and not score["extra_aligned"]
+    h["extra_force"] = {"Fx": "0", "Fy": "-0.0124*y"}
+    score = score_hypothesis(h, world, 0.5)
+    assert score["structural_recovery"] and not score["parameter_recovery"]
+    h["radial_force"] = "r**-2.37"
+    assert not score_hypothesis(h, world, 0.5)["structural_recovery"]

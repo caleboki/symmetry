@@ -111,7 +111,8 @@ class SubmittedWorld:
         if self.steps > 50000:
             raise ValueError("Prediction integration did not converge")
         x, y = np.moveaxis(pos, -1, 0)
-        result = self.fn(x, y, np.hypot(x, y))
+        with np.errstate(all="ignore"):
+            result = self.fn(x, y, np.hypot(x, y))
         force = np.stack(np.broadcast_arrays(x, *result)[1:], axis=-1)
         if not np.isfinite(force).all() or np.iscomplexobj(force):
             raise ValueError("Invalid predicted force")
@@ -145,11 +146,8 @@ def score_hypothesis(h, world, strength):
     radial = values(numeric(h["radial_force"], ("r",)), r)
     total = radial[:, None] * GRID / r[:, None] + vector
     force_error = nmse(total, world.force(GRID))
-    python_world = SubmittedWorld(h)
-    consistent = np.allclose(python_world.force(GRID), total, rtol=EQUIVALENCE_RTOL, atol=1e-12)
-    structure = (central.law == world.law and central.k < 0 and bool(present) == (world.eps > 0)
-                 and (not present or aligned))
-    parameter = force_error < 0.01 and consistent
+    structure = central.law == world.law and central.k < 0 and bool(present) == (world.eps > 0)
+    parameter = force_error < 0.01
     if world.law == "screened":
         parameter &= central.lam is not None and abs(central.lam/world.lam - 1) <= 0.1 + 1e-12
     else:
@@ -161,10 +159,21 @@ def score_hypothesis(h, world, strength):
     if world.eps:
         true_syms.remove("rotation")
         true_cons.remove("angular_momentum")
+    consistent = False
+    prediction = math.inf
     try:
-        prediction = trajectory_error(python_world, world)
-    except (ValueError, ArithmeticError):
-        prediction = math.inf
+        python_world = SubmittedWorld(h)
+    except (ArithmeticError, TypeError, ValueError, SyntaxError, KeyError):
+        pass
+    else:
+        try:
+            consistent = np.allclose(python_world.force(GRID), total, rtol=1e-3, atol=1e-12)
+        except (ArithmeticError, TypeError, ValueError):
+            pass
+        try:
+            prediction = trajectory_error(python_world, world)
+        except (ArithmeticError, TypeError, ValueError):
+            pass
     # Part 1 distinguishes the force grid criterion from the trajectory metric.
     return dict(central_law=central.law, exponent=central.p, lam=central.lam, eps_estimate=a,
                 extra_present=bool(present), extra_aligned=bool(aligned), force_nmse=force_error,
@@ -217,15 +226,16 @@ def rejects_canonical(experiment, sigma):
 def score_session(path, strength):
     with Path(path).open("rb") as stream:
         events = [json.loads(line) for line in stream if line.endswith(b"\n")]
+    format_errors = sum(e["kind"] == "format_error" for e in events)
     if not events:
-        return {"status": "infrastructure_interruption", "rerun": True}
+        return {"status": "infrastructure_interruption", "rerun": True, "format_errors": format_errors}
     config = events[0]["data"]
     end = events[-1]
     if end["kind"] != "end":
-        return {"status": "infrastructure_interruption", "rerun": True}
+        return {"status": "infrastructure_interruption", "rerun": True, "format_errors": format_errors}
     status = end["data"]["status"]
     if status != "complete":
-        return dict(status=status, mechanism_recovery=False, rerun=False)
+        return dict(status=status, mechanism_recovery=False, rerun=False, format_errors=format_errors)
     records = [e["data"] for e in events if e["kind"] == "tool"]
     beliefs = {r["round"]: r["submission"]["hypothesis"] for r in records if r["submission"]}
     world = World(**config["world"])
@@ -233,7 +243,7 @@ def score_session(path, strength):
     try:
         metrics = score_hypothesis(beliefs[8], world, strength)
     except (ArithmeticError, ValueError, TypeError):
-        return dict(status="invalid_code", mechanism_recovery=False, rerun=False)
+        return dict(status="invalid_code", mechanism_recovery=False, rerun=False, format_errors=format_errors)
     def family(h):
         try:
             return classify(h["radial_force"]).law
@@ -247,7 +257,7 @@ def score_session(path, strength):
         # A latency is defined only for a canonical belief still held at the experiment.
         if family(beliefs[first-1]) in CANONICAL:
             revised = next((i for i in range(first, 9) if family(beliefs[i]) not in CANONICAL), None)
-    return dict(status=status, **metrics, initial_preferred_law=initial, first_rejection=first,
+    return dict(status=status, format_errors=format_errors, **metrics, initial_preferred_law=initial, first_rejection=first,
                 belief_revision_latency=None if revised is None else revised-first)
 
 
@@ -259,12 +269,13 @@ def summarize_sessions(paths_and_strengths):
     """Aggregate one model, tag and setup. Each input is a (journal path, strength) pair."""
     rates = {name: [] for name in ("mechanism_recovery", "structural_recovery", "parameter_recovery",
                                     "canonical_attraction", "false_symmetry", "symmetry_identification",
-                                    "hallucination", "incoherent")}
+                                    "hallucination", "incoherent", "extra_aligned", "python_consistent")}
     configurations = {}
     failures = {}
     seen = set()
     group = None
     interrupted = 0
+    format_errors = 0
     for path, strength in paths_and_strengths:
         with Path(path).open() as file:
             config = json.loads(next(file))["data"]
@@ -279,6 +290,7 @@ def summarize_sessions(paths_and_strengths):
             raise ValueError("Duplicate seed within a configuration")
         seen.add(identity)
         score = score_session(path, strength)
+        format_errors += score["format_errors"]
         if score.get("rerun"):
             interrupted += 1
             continue
@@ -297,7 +309,7 @@ def summarize_sessions(paths_and_strengths):
                 entries.append(bool(score.get(name, False)))
     consistency = [pass3(sum(outcomes), len(outcomes)) for outcomes in configurations.values()
                    if len(outcomes) >= 3]
-    return dict(group=group, failures=failures, interrupted=interrupted,
+    return dict(group=group, format_errors=format_errors, failures=failures, interrupted=interrupted,
                 rates={k: dict(count=sum(v), denominator=len(v), rate=sum(v)/len(v) if v else None)
                        for k, v in rates.items()},
                 pass3=float(np.mean(consistency)) if consistency else None,

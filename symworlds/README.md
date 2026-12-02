@@ -42,7 +42,9 @@ F(r) = F0 f(rho) r_hat - eps F0 (n . r / r0) n,      rho = r / r0
 ## Run
 
 ```
-pip install numpy scipy pytest
+python3.12 -m venv ../.venv
+source ../.venv/bin/activate
+python -m pip install -r ../requirements.txt
 python -m pytest -q
 python scripts/identifiability.py --sigma 0.01
 ```
@@ -99,3 +101,44 @@ each experiment, allowing the central amplitude and the x correction to vary.
 It compares their residual sums against a 95 percent chi squared cutoff with two
 fitted parameters. A null latency can mean no rejection, an already revised prior,
 or no subsequent revision. The journal retains every hypothesis and observation.
+
+## Pilot and calibration commands
+
+Run these commands inside `symworlds/` with the project virtual environment active.
+Preview the first five calibration sessions with:
+
+```sh
+python scripts/run_pilot.py --tag calibration --limit 5 --dry-run
+```
+
+The preview needs no key. The calibration proposal uses Gemini 3.8 Flash,
+temperature 1.0, a limit of 4096 generated tokens per response, and 32768 per
+session. Each request uses at most the remaining allowance. Other decoding fields
+use provider defaults. Gemini accounting preserves the raw usage and budgets the
+larger of reported completion tokens and total tokens minus prompt tokens. This
+covers adapters that report thinking separately and adapters that include it in
+completion tokens.
+
+After approval, the live runner uses the same arguments with the preview flag
+removed. Supply the free project's limits with `--rpm`, `--tpm` and `--rpd`
+or the environment variables `GEMINI_RPM`, `GEMINI_TPM` and `GEMINI_RPD`.
+The default seed list is 0, 1 and 2. The limit selects a stable prefix of the grid,
+including completed sessions. Repeating the command after a quota reset resumes
+the same selection. Each progress record distinguishes raw prompt and completion
+usage from tokens charged to the session allowance.
+
+Analyze a single model and tag with:
+
+```sh
+python scripts/analyze.py --model gemini-3.8-flash --tag pilot
+```
+
+The JSON report contains per session results, setup totals, means, denominators,
+paired differences and percentile intervals from 5000 bootstrap draws. Plots
+show estimates by effective strength. For rates and means the bootstrap samples
+seeds with replacement within each world. Paired differences use the same world
+and seed on both sides. For consistency, each observation is a world with at
+least three eligible seeds, and intervals resample world values. Interrupted
+sessions contribute to the format error inventory. Counted agent failures enter
+recovery denominators. Metrics requiring a declaration or a defined latency
+report their own eligible counts. An empty group has a null estimate.

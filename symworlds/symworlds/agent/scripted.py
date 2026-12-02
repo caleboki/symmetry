@@ -76,8 +76,7 @@ class Scripted:
             else:
                 previous = next(m for m in reversed(messages) if m["role"] == "assistant")
                 args = json.loads(previous["tool_calls"][0]["function"]["arguments"])
-        if self.mode == "over_budget" and messages[-1]["role"] == "tool":
-            assert "error" in json.loads(messages[-1]["content"])
+        if self.mode == "over_budget" and (messages[-1]["role"] == "tool" or "format error" in round_text):
             return dict(role="assistant", content="Stopped"), {"completion_tokens": 2}, self.model
         encoded = "{" if self.mode == "invalid_json" else json.dumps(args)
         fn = dict(name=name, arguments=encoded)

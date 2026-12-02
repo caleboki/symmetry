@@ -8,11 +8,11 @@ from dataclasses import asdict
 from importlib.metadata import version
 from pathlib import Path
 
-from jsonschema import ValidationError
+from jsonschema import ValidationError, validate
 
 from ..simulator import Lab
-from .protocol import prompt, tools_for, validate_submission
-from .provider import InfrastructureError
+from .protocol import SCHEMAS, prompt, tools_for, validate_submission
+from .provider import InfrastructureError, generated_tokens
 from .session_log import journal, session_path
 from .tools import experiment
 
@@ -41,6 +41,28 @@ def code_version():
     return digest.hexdigest()
 
 
+def parse_calls(calls, index, setup):
+    if not calls:
+        raise ValueError("Use a tool call to act or submit your hypothesis.")
+    decoded = []
+    for call in calls:
+        name = call["function"]["name"]
+        if name == "submit" and len(calls) != 1:
+            raise ValueError("Send submit alone in its own reply.")
+        if index == 0 and name != "submit":
+            raise ValueError("Submit your prior before requesting an experiment.")
+        args = json.loads(call["function"]["arguments"], parse_float=finite_number,
+                          parse_constant=finite_number)
+        if name == "submit":
+            validate_submission(args, final=index == 8)
+        elif name == "observe" or (name == "asf_test" and setup == "falsify_tool"):
+            validate(args, SCHEMAS[name])
+        else:
+            raise ValueError(f"Tool {name!r} is unavailable in this setup.")
+        decoded.append((call["id"], name, args))
+    return decoded
+
+
 def run_session(provider, world, setup, seed, tag, *, root="runs", decoding, token_budget):
     """token_budget is the shared session completion allowance, including reasoning tokens."""
     if not isinstance(token_budget, int) or token_budget < 1 or decoding.get("max_tokens", 0) < 1:
@@ -62,7 +84,9 @@ def run_session(provider, world, setup, seed, tag, *, root="runs", decoding, tok
             raise ValueError("Session configuration or software version differs from journal")
         messages = [{"role": "system", "content": system}, round_message(0, 0)]
         index, spent = 0, 0
-        pending = []
+        pending = None
+        error_counts = [0] * 9
+        last_failure = None
         # Replay committed messages and simulator checkpoints, never reissue a committed tool.
         for event in events:
             data = event["data"]
@@ -70,13 +94,19 @@ def run_session(provider, world, setup, seed, tag, *, root="runs", decoding, tok
                 return data
             if event["kind"] == "assistant":
                 messages.append(data["message"])
-                spent += data["usage"]["completion_tokens"]
+                spent += generated_tokens(data["usage"])
                 pending = list(data["message"].get("tool_calls") or [])
+            if event["kind"] == "format_error":
+                messages.extend(data["feedback"])
+                error_counts[data["round"]] += 1
+                last_failure = data["failure"]
+                pending = None
             if event["kind"] == "tool":
                 messages.append(data["message"])
                 lab.calls_used = data["used"]
                 lab.rng.bit_generator.state = data["rng"]
                 pending.pop(0)
+                pending = pending or None
                 if data.get("submission") and data["round"] < 8:
                     index += 1
                     messages.append(round_message(index, lab.calls_used))
@@ -84,20 +114,15 @@ def run_session(provider, world, setup, seed, tag, *, root="runs", decoding, tok
                     index = 9
 
         def finish(status):
-            result = dict(status=status, calls_used=lab.calls_used, round=min(index, 8))
+            result = dict(status=status, calls_used=lab.calls_used, round=min(index, 8),
+                          format_errors=sum(error_counts))
             append("end", result)
             return result
 
-        # If an interruption occurred between a terminal assistant message and the
-        # end event, commit the same outcome without giving the agent another turn.
-        last = events[-1]
-        if last["kind"] == "assistant" and not pending:
-            return finish("missing_submission")
-        if last["kind"] == "invalid":
-            return finish("invalid_code")
-
         while index <= 8:
-            if not pending:
+            if error_counts[index] > 2:
+                return finish(last_failure)
+            if pending is None:
                 if spent >= token_budget:
                     return finish("missing_submission")
                 settings = dict(decoding, max_tokens=min(decoding["max_tokens"], token_budget - spent))
@@ -114,41 +139,41 @@ def run_session(provider, world, setup, seed, tag, *, root="runs", decoding, tok
                     raise InfrastructureError("Missing provider completion token accounting")
                 append("assistant", dict(message=msg, usage=usage, model=model, round=index))
                 messages.append(msg)
-                spent += usage["completion_tokens"]
+                spent += generated_tokens(usage)
                 pending = list(msg.get("tool_calls") or [])
-                if not pending:
-                    return finish("missing_submission")
 
-            call = pending[0]
-            submission = None
             try:
-                name = call["function"]["name"]
-                args = json.loads(call["function"]["arguments"], parse_float=finite_number,
-                                  parse_constant=finite_number)
-                call_id = call["id"]
-                if name == "submit":
-                    if len(messages[-1].get("tool_calls", [])) != 1 or len(pending) != 1:
-                        raise ValueError("Submit in a separate message")
-                    validate_submission(args, final=index == 8)
-                    submission = args
+                batch = parse_calls(pending, index, setup)
+            except (ValueError, SyntaxError, ArithmeticError, TypeError, KeyError, ValidationError) as exc:
+                reason = f"{exc.json_path}: {exc.message}" if isinstance(exc, ValidationError) else str(exc)
+                detail = f"Round {index} format error. {reason} No calls in this reply were executed."
+                feedback = [dict(role="tool", tool_call_id=c["id"], content=json.dumps({"error": detail}))
+                            for c in pending if isinstance(c, dict) and c.get("id")]
+                if not feedback:
+                    feedback = [dict(role="user", content=detail)]
+                last_failure = "invalid_code" if pending else "missing_submission"
+                append("format_error", dict(round=index, feedback=feedback, reason=reason, failure=last_failure))
+                messages.extend(feedback)
+                error_counts[index] += 1
+                pending = None
+                continue
+
+            for call_id, name, args in batch:
+                submission = args if name == "submit" else None
+                if submission:
                     output = {"recorded": True}
                 else:
-                    if index == 0:
-                        raise ValueError("Submit the prior before experiments")
                     try:
                         output = experiment(lab, name, args, setup)
-                    except (ValueError, ValidationError) as exc:
+                    except ValueError as exc:
                         output = {"error": str(exc), "remaining": 16 - lab.calls_used}
-            except (ValueError, SyntaxError, ArithmeticError, TypeError, KeyError, ValidationError) as exc:
-                append("invalid", {"reason": str(exc), "round": index})
-                return finish("invalid_code")
-            reply = dict(role="tool", tool_call_id=call_id, content=json.dumps(output, allow_nan=False))
-            append("tool", dict(name=name, arguments=args, message=reply, round=index,
-                                used=lab.calls_used, rng=lab.rng.bit_generator.state, submission=submission))
-            pending.pop(0)
-            messages.append(reply)
-            if submission:
-                index += 1
-                if index <= 8:
-                    messages.append(round_message(index, lab.calls_used))
+                reply = dict(role="tool", tool_call_id=call_id, content=json.dumps(output, allow_nan=False))
+                append("tool", dict(name=name, arguments=args, message=reply, round=index,
+                                    used=lab.calls_used, rng=lab.rng.bit_generator.state, submission=submission))
+                messages.append(reply)
+                if submission:
+                    index += 1
+                    if index <= 8:
+                        messages.append(round_message(index, lab.calls_used))
+            pending = None
         return finish("complete")

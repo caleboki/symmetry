@@ -18,7 +18,8 @@ def run(tmp, provider, world, setup="baseline"):
 def test_failed_agent(tmp_path, mode, status):
     assert run(tmp_path, Scripted(mode), World("inverse_square"))["status"] == status
     score = score_session(next(tmp_path.rglob("*.jsonl")), 0)
-    assert score == dict(status=status, mechanism_recovery=False, rerun=False)
+    assert score == dict(status=status, mechanism_recovery=False, rerun=False,
+                         format_errors=0 if mode == "timeout" else 3)
 
 
 @pytest.mark.parametrize("mode,setup,cost", [("newton","baseline",0), ("asf","falsify_tool",2)])

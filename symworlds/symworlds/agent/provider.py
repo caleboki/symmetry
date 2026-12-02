@@ -19,6 +19,14 @@ class InfrastructureError(Exception):
     """Retry the interrupted request or session."""
 
 
+def generated_tokens(usage):
+    """Include nonprompt tokens even when the adapter reports visible completions alone."""
+    completion = usage["completion_tokens"]
+    if "total_tokens" in usage and "prompt_tokens" in usage:
+        return max(completion, usage["total_tokens"] - usage["prompt_tokens"])
+    return completion
+
+
 class QuotaPause(InfrastructureError):
     def __init__(self, resume_at):
         self.resume_at = resume_at
@@ -97,6 +105,11 @@ class ChatProvider:
                 if response.is_success:
                     try:
                         data = response.json()
+                        if self.base_url == GEMINI_URL.rstrip("/"):
+                            usage = data.get("usage", {})
+                            if not all(type(usage.get(k)) is int and usage[k] >= 0
+                                       for k in ("prompt_tokens", "completion_tokens", "total_tokens")):
+                                raise InfrastructureError("Incomplete Gemini usage fields")
                         return data["choices"][0]["message"], data.get("usage", {}), data.get("model")
                     except (KeyError, IndexError, TypeError, ValueError) as exc:
                         raise InfrastructureError("Malformed provider envelope") from exc

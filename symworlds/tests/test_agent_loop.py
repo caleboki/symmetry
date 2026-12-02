@@ -25,7 +25,7 @@ def test_resume_rounds(tmp_path):
                            root=tmp_path, decoding={"max_tokens": 100}, token_budget=200)
     with pytest.raises(InfrastructureError):
         run()
-    assert run() == run() == {"status": "complete", "round": 8, "calls_used": 0}
+    assert run() == run() == {"status": "complete", "round": 8, "calls_used": 0, "format_errors": 0}
     events = [json.loads(line) for line in next(tmp_path.rglob("*.jsonl")).read_text().splitlines()]
     assert [e["data"]["round"] for e in events if e["kind"] == "tool"] == list(range(9))
 
@@ -59,3 +59,75 @@ def test_resume_terminal_message(tmp_path):
     path.write_bytes(b"".join(content.splitlines(keepends=True)[:-1]))
     assert run()["status"] == "missing_submission"
     assert content == path.read_bytes()
+
+
+@pytest.mark.parametrize("fault", ["text", "invalid_json", "bad_schema", "bad_expression", "mixed",
+                                    "round_zero", "bad_experiment"])
+def test_two_retries_and_reset(tmp_path, fault):
+    from symworlds.agent.scripted import Scripted
+    class Repair(Scripted):
+        def complete(self, messages, tools, decoding, audit):
+            current = next(m["content"] for m in reversed(messages) if m["role"] == "user"
+                           and " of 8." in m["content"])
+            index = int(current.split()[1])
+            n = sum(m["content"].startswith(f"Round {index} format") if m["role"] == "user"
+                    else f"Round {index} format" in (m.get("content") or "") and m["role"] == "tool"
+                    for m in messages)
+            msg, usage, model = super().complete(messages, tools, decoding, audit)
+            if index in (0, 1) and n < (4 if fault == "mixed" else 2):
+                call = msg["tool_calls"][0]
+                fn = call["function"]
+                if fault == "text":
+                    msg = dict(role="assistant", content="A hypothesis")
+                elif fault == "invalid_json":
+                    fn["arguments"] = "["
+                elif fault == "bad_schema":
+                    fn["arguments"] = "{}"
+                elif fault == "bad_expression":
+                    args = json.loads(fn["arguments"])
+                    args["hypothesis"]["radial_force"] = "r."
+                    fn["arguments"] = json.dumps(args)
+                elif fault == "mixed":
+                    msg["tool_calls"].insert(0, dict(id="second", function=dict(name="observe", arguments="{}")))
+                elif fault in ("round_zero", "bad_experiment"):
+                    fn.update(name="observe", arguments="{}")
+            return msg, usage, model
+    result = run_session(Repair("newton"), World("linear"), "baseline", 1, "calibration",
+                         root=tmp_path, decoding={"max_tokens": 1024}, token_budget=16000)
+    assert result["status"] == "complete" and result["calls_used"] == 0 and result["format_errors"] == 4
+    events = [json.loads(l) for l in next(tmp_path.rglob("*.jsonl")).read_text().splitlines()]
+    for i, event in enumerate(events):
+        if event["kind"] == "format_error":
+            calls = events[i-1]["data"]["message"].get("tool_calls", [])
+            feedback = event["data"]["feedback"]
+            assert [m["tool_call_id"] for m in feedback if m["role"] == "tool"] == [c["id"] for c in calls]
+
+
+def test_format_budget_survives_resume(tmp_path):
+    from symworlds.agent.scripted import Scripted
+    provider = Scripted("invalid_json")
+    def run():
+        return run_session(provider, World("linear"), "baseline", 0, "calibration", root=tmp_path,
+                           decoding={"max_tokens": 1024}, token_budget=8000)
+    result = run()
+    assert result["format_errors"] == 3 and result["status"] == "invalid_code"
+    path = next(tmp_path.rglob("*.jsonl"))
+    content = path.read_bytes().splitlines(keepends=True)
+    i = next(i for i, line in enumerate(content) if json.loads(line)["kind"] == "format_error")
+    for cut in [i, i+1]:
+        path.write_bytes(b"".join(content[:cut]))
+        assert run() == result and path.read_bytes() == b"".join(content)
+
+
+def test_thinking_charged_to_remaining_budget(tmp_path):
+    from symworlds.agent.scripted import Scripted
+    limits = []
+    class Thinking(Scripted):
+        def complete(self, messages, tools, decoding, audit):
+            limits.append(decoding["max_tokens"])
+            msg, _, model = super().complete(messages, tools, decoding, audit)
+            spent = min(11, decoding["max_tokens"])
+            return msg, dict(prompt_tokens=9, completion_tokens=1, total_tokens=9+spent), model
+    result = run_session(Thinking("newton"), World("linear"), "baseline", 0, "calibration",
+                         root=tmp_path, decoding={"max_tokens": 15}, token_budget=25)
+    assert limits == [15, 14, 3] and result["status"] == "missing_submission"

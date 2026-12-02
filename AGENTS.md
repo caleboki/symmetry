@@ -85,8 +85,8 @@ All share one prompt skeleton, one model and one budget; only the setup paragrap
 - Session logs as JSONL under `runs/<model>/<tag>/<world>/<setup>/seed<k>.jsonl`, where `<tag>` is `calibration` or `pilot`. Runs must be resumable.
 
 ### 2. Scoring (`symworlds/scoring.py`), deterministic, no LLM judge
-- **Structural recovery:** classify the submitted radial law by least squares fit on a grid r in [0.5, 3] against the families inverse square (k r^-2), linear (k r), power (k r^-p, p free) and screened. A power law with |p - 2| <= 0.05 counts as inverse square. The anisotropic term must be present if and only if eps > 0, judged by the extra force's size relative to the noise level, and aligned with x.
-- **Parameter recovery:** exponent within +-0.05; lam within 10%; normalized MSE below 0.01 on held out trajectories in the allowed region. eps within 10% **only at the 50% strength**; at the 5% strength eps is scored for presence alone (registered decision).
+- **Structural recovery:** classify the submitted radial law by least squares fit on a grid r in [0.5, 3] against the families inverse square (k r^-2), linear (k r), power (k r^-p, p free) and screened. A power law with |p - 2| <= 0.05 counts as inverse square. The anisotropic term must be present if and only if eps > 0, judged by the extra force's size against the oracle detection limit. The central force must be attractive. Report x alignment separately.
+- **Parameter recovery:** exponent within +-0.05; lam within 10%; normalized force MSE below 0.01 on the held out grid from the symbolic submission. Report trajectory NMSE from the Python force and Python consistency at relative tolerance 1e-3 separately. eps within 10% **only at the 50% strength**; at the 5% strength eps is scored for presence alone (registered decision).
 - **Mechanism recovery** = structural and parameter both pass.
 - **Canonical attraction rate (CAR):** share of non canonical worlds whose submitted central law is canonical, judged regardless of the extra term.
 - **False symmetry rate:** share of eps > 0 worlds where the agent declares rotational symmetry or omits the extra term.
