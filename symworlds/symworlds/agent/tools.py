@@ -10,7 +10,7 @@ from .protocol import SCHEMAS
 
 def json_values(value):
     if isinstance(value, np.ndarray):
-        return np.where(np.isfinite(value), value, None).tolist()
+        return np.where(np.isfinite(value), np.round(value, decimals=4), None).tolist()
     return value
 
 

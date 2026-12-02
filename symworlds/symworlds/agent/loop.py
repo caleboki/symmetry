@@ -129,7 +129,8 @@ def run_session(provider, world, setup, seed, tag, *, root="runs", decoding, tok
                 available = tools_for(setup, initial=index == 0)
                 append("prompt", dict(messages=messages, tools=available, decoding=settings, round=index))
                 try:
-                    msg, usage, model = provider.complete(messages, available, settings, append)
+                    reply = provider.complete(messages, available, settings, append)
+                    msg, usage, model = reply
                 except InfrastructureError as exc:
                     append("interrupted", {"reason": str(exc)})
                     raise
@@ -137,7 +138,9 @@ def run_session(provider, world, setup, seed, tag, *, root="runs", decoding, tok
                     return finish("timeout")
                 if not isinstance(usage.get("completion_tokens"), int):
                     raise InfrastructureError("Missing provider completion token accounting")
-                append("assistant", dict(message=msg, usage=usage, model=model, round=index))
+                append("assistant", dict(message=msg, usage=usage, model=model, round=index,
+                                         finish_reason=getattr(reply, "finish_reason", None),
+                                         reasoning_effort=getattr(reply, "reasoning_effort", None)))
                 messages.append(msg)
                 spent += generated_tokens(usage)
                 pending = list(msg.get("tool_calls") or [])

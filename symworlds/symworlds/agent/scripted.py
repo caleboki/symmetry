@@ -5,7 +5,7 @@ import numpy as np
 from scipy.optimize import least_squares
 
 from .. import World, integrate
-from .provider import InfrastructureError
+from .provider import ChatReply, InfrastructureError
 
 # A compact inner orbit constrains the exponent. Outer orbits at different angles
 # make the extra force measurable. The same design is used in every pilot world.
@@ -61,7 +61,7 @@ class Scripted:
             self.interrupted = True
             raise InfrastructureError("Scripted transport failure")
         if self.mode == "missing":
-            return {"role": "assistant", "content": "No submission"}, {"completion_tokens": 2}, self.model
+            return ChatReply(dict(role="assistant", content="No submission"), {"completion_tokens": 2}, self.model, "stop")
         if index == 1 and messages[-1]["role"] == "user":
             if self.mode == "oracle":
                 name, args = "observe", dict(states0=STATES, times=TIMES)
@@ -77,8 +77,9 @@ class Scripted:
                 previous = next(m for m in reversed(messages) if m["role"] == "assistant")
                 args = json.loads(previous["tool_calls"][0]["function"]["arguments"])
         if self.mode == "over_budget" and (messages[-1]["role"] == "tool" or "format error" in round_text):
-            return dict(role="assistant", content="Stopped"), {"completion_tokens": 2}, self.model
+            return ChatReply(dict(role="assistant", content="Stopped"), {"completion_tokens": 2}, self.model, "stop")
         encoded = "{" if self.mode == "invalid_json" else json.dumps(args)
         fn = dict(name=name, arguments=encoded)
         msg = dict(role="assistant", tool_calls=[dict(id=f"c{len(messages)}", type="function", function=fn)])
-        return msg, dict(prompt_tokens=len(str(messages)) // 4, completion_tokens=len(encoded) // 4 + 1), self.model
+        usage = dict(prompt_tokens=len(str(messages)) // 4, completion_tokens=len(encoded) // 4 + 1)
+        return ChatReply(msg, usage, self.model, "tool_calls")

@@ -108,11 +108,11 @@ Run these commands inside `symworlds/` with the project virtual environment acti
 Preview the first five calibration sessions with:
 
 ```sh
-python scripts/run_pilot.py --tag calibration --limit 5 --dry-run
+python scripts/run_pilot.py --tag calibration --seeds 101 --limit 5 --dry-run
 ```
 
 The preview needs no key. The calibration proposal uses Gemini 3.8 Flash,
-temperature 1.0, a limit of 4096 generated tokens per response, and 32768 per
+temperature 1.0, a limit of 4096 generated tokens per response, and 131072 per calibration
 session. Each request uses at most the remaining allowance. Other decoding fields
 use provider defaults. Gemini accounting preserves the raw usage and budgets the
 larger of reported completion tokens and total tokens minus prompt tokens. This
@@ -122,10 +122,14 @@ completion tokens.
 After approval, the live runner uses the same arguments with the preview flag
 removed. Supply the free project's limits with `--rpm`, `--tpm` and `--rpd`
 or the environment variables `GEMINI_RPM`, `GEMINI_TPM` and `GEMINI_RPD`.
-The default seed list is 0, 1 and 2. The limit selects a stable prefix of the grid,
+Calibration defaults to seed 101. The pilot defaults to seeds 1, 2 and 3. The limit selects a stable prefix of the grid,
 including completed sessions. Repeating the command after a quota reset resumes
 the same selection. Each progress record distinguishes raw prompt and completion
-usage from tokens charged to the session allowance.
+usage from generated tokens charged to the session allowance. It reports the
+largest request by combined tokens, peak prompt and generated tokens, truncated
+reply numbers, and any reasoning effort reported by the provider. After the fifth
+Gemini calibration session the runner writes the maximum observed session usage
+as a proposed uniform pilot budget in `AMENDMENTS.md` for Caleb to approve.
 
 Analyze a single model and tag with:
 

@@ -25,3 +25,14 @@ def test_http_retry(monkeypatch):
     msg, _, _ = provider.complete([], [], {}, lambda kind, data: audits.append(kind))
     assert msg["role"] == "assistant"
     assert audits == ["request", "http_response"] * 2
+
+
+@pytest.mark.parametrize("reported,expected", [({}, None), ({"reasoning_effort": "low"}, "low"),
+    ({"extra_content": {"google": {"thinkingConfig": {"thinkingLevel": "HIGH"}}}}, "HIGH")])
+def test_response_metadata_not_inferred_from_request(reported, expected):
+    def handle(_):
+        return httpx.Response(200, json={"choices": [{"message": {"role": "assistant"},
+                                                      "finish_reason": "length"}], **reported})
+    provider = ChatProvider("http://local/v1", "fake", client=httpx.Client(transport=httpx.MockTransport(handle)))
+    reply = provider.complete([], [], {"reasoning_effort": "medium"}, lambda *args: None)
+    assert reply.finish_reason == "length" and reply.reasoning_effort == expected

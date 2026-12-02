@@ -1,9 +1,10 @@
 """Run or preview the registered pilot grid for one model and tag."""
 import argparse
+import fcntl
 import json
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,12 +14,16 @@ from symworlds.agent.loop import run_session
 from symworlds.agent.provider import ChatProvider, GEMINI_MODEL, InfrastructureError, Limits, QuotaPause, generated_tokens
 from symworlds.agent.scripted import Scripted
 from symworlds.agent.session_log import session_path
-from symworlds.pilot import DECODING, SESSION_TOKENS, grid
+from symworlds.pilot import DECODING, SEEDS, SESSION_TOKENS, grid
 
 
 def session_usage(path):
     usages = []
     attempts = 0
+    truncated = []
+    efforts = {}
+    unknown_finish = 0
+    largest = None
     if path.exists():
         with path.open("rb") as stream:
             for line in stream:
@@ -28,17 +33,68 @@ def session_usage(path):
                 if event["kind"] == "request":
                     attempts += 1
                 if event["kind"] == "assistant":
-                    usages.append(event["data"]["usage"])
+                    data = event["data"]
+                    usage = data["usage"]
+                    usages.append(usage)
+                    number = len(usages)
+                    prompt = usage.get("prompt_tokens")
+                    generated = generated_tokens(usage)
+                    if prompt is not None:
+                        tokens = prompt + generated
+                        if largest is None or tokens > largest["total_tokens"]:
+                            largest = dict(response=number, round=data["round"], total_tokens=tokens,
+                                           prompt_tokens=prompt, generated_tokens=generated)
+                    reason = data.get("finish_reason")
+                    if reason is None:
+                        unknown_finish += 1
+                    elif reason.lower() in ("length", "max_tokens", "max_output_tokens"):
+                        truncated.append(dict(response=number, round=data["round"], finish_reason=reason))
+                    effort = data.get("reasoning_effort")
+                    if effort is not None:
+                        efforts[effort] = efforts.get(effort, 0) + 1
     def total(key):
         return sum(u[key] for u in usages) if all(key in u for u in usages) else None
+    generated = sum(generated_tokens(u) for u in usages)
     return dict(request_attempts=attempts, responses=len(usages), prompt_tokens=total("prompt_tokens"),
                 completion_tokens=total("completion_tokens"), total_tokens=total("total_tokens"),
-                budget_tokens=sum(generated_tokens(u) for u in usages))
+                generated_tokens=generated, budget_tokens=generated, largest_request=largest,
+                max_prompt_tokens=max((u["prompt_tokens"] for u in usages if "prompt_tokens" in u), default=None),
+                max_generated_tokens=max(map(generated_tokens, usages), default=None),
+                truncated_replies=truncated, unknown_finish_reasons=unknown_finish,
+                reported_reasoning_effort=efforts or None)
+
+
+def propose_pilot_budget(path, sessions):
+    """Record the observed maximum for review, without altering the runner's pilot cap."""
+    maximum = max(s["generated_tokens"] for s in sessions)
+    finished = sum(s["status"] == "complete" for s in sessions)
+    truncated = sum(len(s["truncated_replies"]) for s in sessions)
+    row = (f"| {date.today().isoformat()} | Pending Caleb's approval | {maximum} generated tokens "
+           f"per pilot session across all setups | Maximum across five Gemini calibration sessions "
+           f"with seed 101. {finished} final submissions and {truncated} truncated replies. |")
+    if not maximum:
+        print("No generated tokens recorded. A pilot budget cannot be estimated.")
+        return
+    with path.open("a+") as file:
+        fcntl.flock(file, fcntl.LOCK_EX)
+        file.seek(0)
+        existing = file.read()
+        if row.split(" | ", 1)[1] not in existing:
+            if "## Proposed pilot budget" not in existing:
+                file.write("\n## Proposed pilot budget\n\n| Date | Status | Proposal | Evidence |\n| --- | --- | --- | --- |\n")
+            file.write(row + "\n")
+    print(f"Proposed pilot budget: {maximum} generated tokens per session. See {path} for approval.")
 
 
 def run(args, provider=None):
-    plan = list(grid(args.seeds))[:args.limit]
-    print(f"{args.model} {args.tag}, {len(plan)} sessions, {DECODING}, session budget {SESSION_TOKENS}",
+    seeds = args.seeds or list(SEEDS[args.tag])
+    other_tag = "pilot" if args.tag == "calibration" else "calibration"
+    if set(seeds).intersection(SEEDS[other_tag]):
+        raise ValueError(f"Seed overlaps the reserved {other_tag} seeds")
+    plan = list(grid(seeds))[:args.limit]
+    budget = SESSION_TOKENS[args.tag]
+    calibration = []
+    print(f"{args.model} {args.tag}, {len(plan)} sessions, {DECODING}, session budget {budget}",
           flush=True)
     if not args.dry_run and provider is None:
         if args.model == GEMINI_MODEL:
@@ -63,7 +119,7 @@ def run(args, provider=None):
             continue
         try:
             result = run_session(provider, world, setup, seed, args.tag, root=args.root,
-                                 decoding=DECODING, token_budget=SESSION_TOKENS)
+                                 decoding=DECODING, token_budget=budget)
         except QuotaPause as exc:
             reset = datetime.fromtimestamp(exc.resume_at, timezone.utc).isoformat()
             print(f"Quota pause until {reset}. Resume with the same arguments.", flush=True)
@@ -73,7 +129,12 @@ def run(args, provider=None):
             print(f"Infrastructure interruption: {exc}", file=sys.stderr)
             print(json.dumps(session_usage(path)), flush=True)
             return 1
-        print(json.dumps({**result, **session_usage(path)}), flush=True)
+        summary = {**result, **session_usage(path)}
+        print(json.dumps(summary), flush=True)
+        if args.tag == "calibration" and args.model == GEMINI_MODEL and seeds == [101] and i <= 5:
+            calibration.append(summary)
+            if len(calibration) == 5:
+                propose_pilot_budget(ROOT.parent / "AMENDMENTS.md", calibration)
     return 0
 
 
@@ -81,7 +142,7 @@ def parser():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--model", default=GEMINI_MODEL)
     p.add_argument("--tag", required=True, choices=["calibration", "pilot"])
-    p.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
+    p.add_argument("--seeds", type=int, nargs="+", help="Defaults to 101 for calibration and 1 2 3 for pilot")
     p.add_argument("--limit", type=int, help="Use the first N grid entries, including completed sessions")
     p.add_argument("--root", type=Path, default=ROOT / "runs")
     p.add_argument("--ledger", type=Path, default=ROOT / "quota.sqlite")
@@ -95,7 +156,8 @@ def parser():
 def main(argv=None):
     p = parser()
     args = p.parse_args(argv)
-    if (args.limit is not None and args.limit < 0) or min(args.seeds) < 0 or len(set(args.seeds)) != len(args.seeds):
+    seeds = args.seeds or SEEDS[args.tag]
+    if (args.limit is not None and args.limit < 0) or min(seeds) < 0 or len(set(seeds)) != len(seeds):
         p.error("Use a nonnegative limit and unique nonnegative seeds")
     try:
         return run(args)
