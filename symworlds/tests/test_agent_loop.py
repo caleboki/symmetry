@@ -131,3 +131,58 @@ def test_thinking_charged_to_remaining_budget(tmp_path):
     result = run_session(Thinking("newton"), World("linear"), "baseline", 0, "calibration",
                          root=tmp_path, decoding={"max_tokens": 15}, token_budget=25)
     assert limits == [15, 14, 3] and result["status"] == "missing_submission"
+
+
+def test_signed_assistant_history_survives_format_retry_and_resume(tmp_path):
+    import httpx
+    from symworlds.agent.provider import ChatProvider, GEMINI_MODEL, GEMINI_URL
+    from symworlds.agent.scripted import power_submission
+
+    replies = []
+    retry_messages = None
+
+    def handle(request):
+        nonlocal retry_messages
+        messages = json.loads(request.content)["messages"]
+        assert [m for m in messages if m["role"] == "assistant"] == replies
+        step = len(replies)
+        if step == 3:
+            # The loop rejected the previous submit. Interrupt its retry at the wire.
+            assert messages[-1]["tool_call_id"] == "call-2"
+            assert "error" in json.loads(messages[-1]["content"])
+            if retry_messages is None:
+                retry_messages = messages
+                return httpx.Response(503, headers={"Retry-After": "120"})
+            assert messages == retry_messages
+
+        name, args = "submit", power_submission()
+        if step == 1:
+            name, args = "observe", {"states0": [[1, 0, 0, 1]], "times": [0]}
+        elif step == 2:
+            args = {}  # Valid JSON, invalid submission schema.
+        fn = {"name": name, "arguments": json.dumps(args, indent=2)}
+        signed = {"id": f"call-{step}", "type": "function", "function": fn,
+                  "extra_content": {"google": {"thought_signature": f"opaque+/{step}=="}}}
+        calls = [signed]
+        if step == 1:
+            # In a parallel batch the signature can appear only on the first call.
+            calls.append({"id": "parallel", "type": "function", "function": fn})
+        message = {"role": "assistant", "content": None, "tool_calls": calls}
+        replies.append(message)
+        return httpx.Response(200, json={"model": GEMINI_MODEL,
+            "choices": [{"message": message, "finish_reason": "tool_calls"}],
+            "usage": {"prompt_tokens": 9, "completion_tokens": 4, "total_tokens": 13}})
+
+    def run():
+        with httpx.Client(transport=httpx.MockTransport(handle)) as client:
+            provider = ChatProvider(GEMINI_URL, GEMINI_MODEL, client=client)
+            return run_session(provider, World("linear"), "baseline", 101, "calibration",
+                               root=tmp_path, decoding={"max_tokens": 100}, token_budget=1000)
+
+    from symworlds.agent.provider import QuotaPause
+    with pytest.raises(QuotaPause):
+        run()
+    result = run()
+    assert result["status"] == "complete" and result["format_errors"] == 1 and result["calls_used"] == 2
+    journal = next(tmp_path.rglob("*.jsonl")).read_text().splitlines()
+    assert [e["data"]["message"] for e in map(json.loads, journal) if e["kind"] == "assistant"] == replies
