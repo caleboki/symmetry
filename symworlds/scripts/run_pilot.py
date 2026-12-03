@@ -17,7 +17,7 @@ from symworlds.agent.provider import (ChatProvider, DeadlineReached, GEMINI_URL,
                                       Limits, QuotaPause, check_deadline, generated_tokens, timestamp, wait_until)
 from symworlds.agent.scripted import Scripted
 from symworlds.agent.session_log import session_path
-from symworlds.pilot import DECODING, SEEDS, grid, session_token_budget
+from symworlds.pilot import SEEDS, grid, session_decoding, session_token_budget
 
 
 def session_usage(path):
@@ -117,8 +117,9 @@ def run_grid(args, provider):
         raise ValueError(f"Seed overlaps the reserved {other_tag} seeds")
     plan = list(grid(seeds))[:args.limit]
     budget = session_token_budget(args.model, args.tag)
+    decoding = session_decoding(args.model)
     calibration = []
-    print(f"{args.model} {args.tag}, {len(plan)} sessions, {DECODING}, session budget {budget}",
+    print(f"{args.model} {args.tag}, {len(plan)} sessions, {decoding}, session budget {budget}",
           flush=True)
     gemini = (args.model.startswith(("gemini-", "gemma-")) and
               (args.base_url is None or args.base_url.rstrip("/") == GEMINI_URL.rstrip("/")))
@@ -152,7 +153,7 @@ def run_grid(args, provider):
             check_deadline(args.deadline)
             try:
                 result = run_session(provider, world, setup, seed, args.tag, root=args.root,
-                                     decoding=DECODING, token_budget=budget, deadline=args.deadline)
+                                     decoding=decoding, token_budget=budget, deadline=args.deadline)
                 break
             except DeadlineReached:
                 print(json.dumps(session_usage(path)), flush=True)

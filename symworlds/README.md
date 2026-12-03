@@ -113,7 +113,8 @@ python scripts/run_pilot.py --tag calibration --seeds 101 --limit 5 --dry-run
 
 The preview needs no key. Gemini 3.5 Flash Lite and Gemma 4 26B A4B both use
 temperature 1.0, a limit of 4096 generated tokens per response, and 131072 per calibration
-session. Each request uses at most the remaining allowance. Other decoding fields
+session. Each request uses at most the remaining allowance. Gemma 4 26B A4B uses
+`reasoning_effort` set to `minimal`. Flash Lite uses the provider default for reasoning. Other decoding fields
 use provider defaults. Gemini accounting preserves the raw usage and budgets the
 larger of reported completion tokens and total tokens minus prompt tokens. This
 covers adapters that report thinking separately and adapters that include it in

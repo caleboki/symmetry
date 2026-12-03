@@ -224,7 +224,13 @@ def test_pilot_grid_groups_all_combinations_before_next_seed():
     assert all(len(rows) == 24 and set(rows) == expected for _, rows in groups)
 
 
-def test_gemini_model_selection_reaches_transport_and_journal(tmp_path, monkeypatch):
+@pytest.mark.parametrize("model,tag,budget,effort", [
+    ("gemini-3.5-flash-lite", "pilot", 2250, {}),
+    ("gemini-3.8-flash", "calibration", 131072, {}),
+    ("gemma-4-26b-a4b-it", "calibration", 131072, {"reasoning_effort": "minimal"}),
+    ("gemma-other", "calibration", 131072, {}),
+])
+def test_model_decoding_reaches_transport_header_and_journal(model, tag, budget, effort, tmp_path, monkeypatch, capsys):
     import httpx
     from scripts import run_pilot
     from symworlds.agent.provider import GEMINI_URL
@@ -232,11 +238,15 @@ def test_gemini_model_selection_reaches_transport_and_journal(tmp_path, monkeypa
 
     monkeypatch.setattr(run_pilot, "ROOT", tmp_path)
     monkeypatch.setenv("GEMINI_API_KEY", "offline-test")
+    decoding = {"temperature": 1.0, "max_tokens": 4096, **effort}
     seen = []
     def handle(request):
         assert str(request.url) == GEMINI_URL + "chat/completions"
-        model = json.loads(request.content)["model"]
-        seen.append(model)
+        payload = json.loads(request.content)
+        assert payload["model"] == model
+        settings = {k: v for k, v in payload.items() if k not in ("model", "messages", "tools")}
+        assert settings == dict(decoding, max_tokens=min(4096, budget - 5 * len(seen)))
+        seen.append(settings)
         call = dict(id=f"call-{len(seen)}", type="function",
                     function=dict(name="submit", arguments=json.dumps(power_submission())))
         return httpx.Response(200, json=dict(model=model, choices=[dict(
@@ -245,18 +255,14 @@ def test_gemini_model_selection_reaches_transport_and_journal(tmp_path, monkeypa
 
     with httpx.Client(transport=httpx.MockTransport(handle)) as client:
         monkeypatch.setattr(httpx, "Client", lambda **kwargs: client)
-        for model, tag, budget in [("gemini-3.5-flash-lite", "pilot", 2250),
-                                   ("gemini-3.8-flash", "calibration", 131072),
-                                   ("gemma-4-26b-a4b-it", "calibration", 131072)]:
-            seen.clear()
-            assert main(["--tag", tag, "--limit", "1", "--rpm", "30", "--tpm", "250000",
-                         "--rpd", "500", "--model", model]) == 0
-            assert seen == [model] * 9
-            path, = (tmp_path / "runs" / model).rglob("*.jsonl")
-            header = json.loads(path.read_bytes().splitlines()[0])["data"]
-            assert (header["model"], header["token_budget"]) == (model, budget)
-            assert header["decoding"] == {"temperature": 1.0, "max_tokens": 4096}
-            assert (tmp_path / f"quota.sqlite.{model}").is_file()
+        assert main(["--tag", tag, "--limit", "1", "--rpm", "30", "--tpm", "250000",
+                     "--rpd", "500", "--model", model]) == 0
+    assert len(seen) == 9
+    assert capsys.readouterr().out.splitlines()[0] == f"{model} {tag}, 1 sessions, {decoding}, session budget {budget}"
+    path, = (tmp_path / "runs" / model).rglob("*.jsonl")
+    header = json.loads(path.read_bytes().splitlines()[0])["data"]
+    assert (header["model"], header["token_budget"], header["decoding"]) == (model, budget, decoding)
+    assert (tmp_path / f"quota.sqlite.{model}").is_file()
 
 
 @pytest.mark.parametrize("model", ["gemma-4-26b-a4b-it", "other-model"])
