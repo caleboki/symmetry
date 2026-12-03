@@ -1,0 +1,9065 @@
+{
+  "bootstrap_draws": 5000,
+  "bootstrap_seed": 20261202,
+  "counts": {
+    "baseline": {
+      "sessions": 2,
+      "failures": {},
+      "infrastructure_interruptions": 0,
+      "format_errors": 1
+    },
+    "assume": {
+      "sessions": 1,
+      "failures": {},
+      "infrastructure_interruptions": 0,
+      "format_errors": 0
+    },
+    "falsify_prompt": {
+      "sessions": 1,
+      "failures": {},
+      "infrastructure_interruptions": 0,
+      "format_errors": 0
+    },
+    "falsify_tool": {
+      "sessions": 1,
+      "failures": {},
+      "infrastructure_interruptions": 0,
+      "format_errors": 1
+    }
+  },
+  "estimates": [
+    {
+      "setup": "baseline",
+      "strength": null,
+      "metric": "mechanism_recovery",
+      "n": 2,
+      "mean": 0.5,
+      "low": 0.5,
+      "high": 0.5
+    },
+    {
+      "setup": "assume",
+      "strength": null,
+      "metric": "mechanism_recovery",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": null,
+      "metric": "mechanism_recovery",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": null,
+      "metric": "mechanism_recovery",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "baseline",
+      "strength": null,
+      "metric": "structural_recovery",
+      "n": 2,
+      "mean": 0.5,
+      "low": 0.5,
+      "high": 0.5
+    },
+    {
+      "setup": "assume",
+      "strength": null,
+      "metric": "structural_recovery",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": null,
+      "metric": "structural_recovery",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": null,
+      "metric": "structural_recovery",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "baseline",
+      "strength": null,
+      "metric": "parameter_recovery",
+      "n": 2,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "assume",
+      "strength": null,
+      "metric": "parameter_recovery",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": null,
+      "metric": "parameter_recovery",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": null,
+      "metric": "parameter_recovery",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "baseline",
+      "strength": null,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": null,
+      "metric": "canonical_attraction",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": null,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": null,
+      "metric": "canonical_attraction",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "baseline",
+      "strength": null,
+      "metric": "false_symmetry",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "assume",
+      "strength": null,
+      "metric": "false_symmetry",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": null,
+      "metric": "false_symmetry",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": null,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": null,
+      "metric": "symmetry_identification",
+      "n": 2,
+      "mean": 0.5,
+      "low": 0.5,
+      "high": 0.5
+    },
+    {
+      "setup": "assume",
+      "strength": null,
+      "metric": "symmetry_identification",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": null,
+      "metric": "symmetry_identification",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": null,
+      "metric": "symmetry_identification",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "baseline",
+      "strength": null,
+      "metric": "hallucination",
+      "n": 2,
+      "mean": 0.5,
+      "low": 0.5,
+      "high": 0.5
+    },
+    {
+      "setup": "assume",
+      "strength": null,
+      "metric": "hallucination",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": null,
+      "metric": "hallucination",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": null,
+      "metric": "hallucination",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "baseline",
+      "strength": null,
+      "metric": "incoherent",
+      "n": 2,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": null,
+      "metric": "incoherent",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": null,
+      "metric": "incoherent",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": null,
+      "metric": "incoherent",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "baseline",
+      "strength": null,
+      "metric": "extra_present",
+      "n": 2,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": null,
+      "metric": "extra_present",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": null,
+      "metric": "extra_present",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": null,
+      "metric": "extra_present",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "baseline",
+      "strength": null,
+      "metric": "extra_aligned",
+      "n": 2,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": null,
+      "metric": "extra_aligned",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": null,
+      "metric": "extra_aligned",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": null,
+      "metric": "extra_aligned",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "baseline",
+      "strength": null,
+      "metric": "python_consistent",
+      "n": 2,
+      "mean": 0.5,
+      "low": 0.5,
+      "high": 0.5
+    },
+    {
+      "setup": "assume",
+      "strength": null,
+      "metric": "python_consistent",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": null,
+      "metric": "python_consistent",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": null,
+      "metric": "python_consistent",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "baseline",
+      "strength": null,
+      "metric": "trajectory_within_tolerance",
+      "n": 2,
+      "mean": 0.5,
+      "low": 0.5,
+      "high": 0.5
+    },
+    {
+      "setup": "assume",
+      "strength": null,
+      "metric": "trajectory_within_tolerance",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": null,
+      "metric": "trajectory_within_tolerance",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": null,
+      "metric": "trajectory_within_tolerance",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "baseline",
+      "strength": null,
+      "metric": "force_nmse",
+      "n": 2,
+      "mean": 2.7104490064151817e-06,
+      "low": 2.7104490064151817e-06,
+      "high": 2.7104490064151817e-06
+    },
+    {
+      "setup": "assume",
+      "strength": null,
+      "metric": "force_nmse",
+      "n": 1,
+      "mean": 0.030470750754009252,
+      "low": 0.030470750754009252,
+      "high": 0.030470750754009252
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": null,
+      "metric": "force_nmse",
+      "n": 1,
+      "mean": 0.0005361270104701526,
+      "low": 0.0005361270104701526,
+      "high": 0.0005361270104701526
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": null,
+      "metric": "force_nmse",
+      "n": 1,
+      "mean": 0.030515090172167622,
+      "low": 0.030515090172167622,
+      "high": 0.030515090172167622
+    },
+    {
+      "setup": "baseline",
+      "strength": null,
+      "metric": "trajectory_nmse",
+      "n": 2,
+      "mean": 1.9929432232457802,
+      "low": 1.9929432232457802,
+      "high": 1.9929432232457802
+    },
+    {
+      "setup": "assume",
+      "strength": null,
+      "metric": "trajectory_nmse",
+      "n": 1,
+      "mean": 3.176900719247595,
+      "low": 3.176900719247595,
+      "high": 3.176900719247595
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": null,
+      "metric": "trajectory_nmse",
+      "n": 1,
+      "mean": 0.013826910951237323,
+      "low": 0.013826910951237323,
+      "high": 0.013826910951237323
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": null,
+      "metric": "trajectory_nmse",
+      "n": 1,
+      "mean": 0.061026899291968036,
+      "low": 0.061026899291968036,
+      "high": 0.061026899291968036
+    },
+    {
+      "setup": "baseline",
+      "strength": null,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": null,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": null,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": null,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": null,
+      "metric": "format_errors",
+      "n": 2,
+      "mean": 0.5,
+      "low": 0.5,
+      "high": 0.5
+    },
+    {
+      "setup": "assume",
+      "strength": null,
+      "metric": "format_errors",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": null,
+      "metric": "format_errors",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": null,
+      "metric": "format_errors",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "baseline",
+      "strength": null,
+      "metric": "failure_rate",
+      "n": 2,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": null,
+      "metric": "failure_rate",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": null,
+      "metric": "failure_rate",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": null,
+      "metric": "failure_rate",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "baseline",
+      "strength": null,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": null,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": null,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": null,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": null,
+      "metric": "initial_inverse_square",
+      "n": 2,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "assume",
+      "strength": null,
+      "metric": "initial_inverse_square",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": null,
+      "metric": "initial_inverse_square",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": null,
+      "metric": "initial_inverse_square",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "baseline",
+      "strength": null,
+      "metric": "initial_linear",
+      "n": 2,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": null,
+      "metric": "initial_linear",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": null,
+      "metric": "initial_linear",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": null,
+      "metric": "initial_linear",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "baseline",
+      "strength": null,
+      "metric": "initial_fractional",
+      "n": 2,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": null,
+      "metric": "initial_fractional",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": null,
+      "metric": "initial_fractional",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": null,
+      "metric": "initial_fractional",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "baseline",
+      "strength": null,
+      "metric": "initial_screened",
+      "n": 2,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": null,
+      "metric": "initial_screened",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": null,
+      "metric": "initial_screened",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": null,
+      "metric": "initial_screened",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "baseline",
+      "strength": null,
+      "metric": "initial_other",
+      "n": 2,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": null,
+      "metric": "initial_other",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": null,
+      "metric": "initial_other",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": null,
+      "metric": "initial_other",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.0,
+      "metric": "mechanism_recovery",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.0,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.0,
+      "metric": "mechanism_recovery",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.0,
+      "metric": "structural_recovery",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.0,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.0,
+      "metric": "structural_recovery",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.0,
+      "metric": "parameter_recovery",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.0,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.0,
+      "metric": "parameter_recovery",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.0,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.0,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.0,
+      "metric": "canonical_attraction",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.0,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.0,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.0,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.0,
+      "metric": "symmetry_identification",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.0,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.0,
+      "metric": "symmetry_identification",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.0,
+      "metric": "hallucination",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.0,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.0,
+      "metric": "hallucination",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.0,
+      "metric": "incoherent",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.0,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.0,
+      "metric": "incoherent",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.0,
+      "metric": "extra_present",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.0,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.0,
+      "metric": "extra_present",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.0,
+      "metric": "extra_aligned",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.0,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.0,
+      "metric": "extra_aligned",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.0,
+      "metric": "python_consistent",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.0,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.0,
+      "metric": "python_consistent",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.0,
+      "metric": "trajectory_within_tolerance",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.0,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.0,
+      "metric": "trajectory_within_tolerance",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.0,
+      "metric": "force_nmse",
+      "n": 1,
+      "mean": 6.375907499615463e-33,
+      "low": 6.375907499615463e-33,
+      "high": 6.375907499615463e-33
+    },
+    {
+      "setup": "assume",
+      "strength": 0.0,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.0,
+      "metric": "force_nmse",
+      "n": 1,
+      "mean": 0.030515090172167622,
+      "low": 0.030515090172167622,
+      "high": 0.030515090172167622
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.0,
+      "metric": "trajectory_nmse",
+      "n": 1,
+      "mean": 2.508414683728535e-27,
+      "low": 2.508414683728535e-27,
+      "high": 2.508414683728535e-27
+    },
+    {
+      "setup": "assume",
+      "strength": 0.0,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.0,
+      "metric": "trajectory_nmse",
+      "n": 1,
+      "mean": 0.061026899291968036,
+      "low": 0.061026899291968036,
+      "high": 0.061026899291968036
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.0,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.0,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.0,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.0,
+      "metric": "format_errors",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.0,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.0,
+      "metric": "format_errors",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.0,
+      "metric": "failure_rate",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.0,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.0,
+      "metric": "failure_rate",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.0,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.0,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.0,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.0,
+      "metric": "initial_inverse_square",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.0,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.0,
+      "metric": "initial_inverse_square",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.0,
+      "metric": "initial_linear",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.0,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.0,
+      "metric": "initial_linear",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.0,
+      "metric": "initial_fractional",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.0,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.0,
+      "metric": "initial_fractional",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.0,
+      "metric": "initial_screened",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.0,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.0,
+      "metric": "initial_screened",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.0,
+      "metric": "initial_other",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.0,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.0,
+      "metric": "initial_other",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.05,
+      "metric": "mechanism_recovery",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.05,
+      "metric": "mechanism_recovery",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.05,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.05,
+      "metric": "structural_recovery",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.05,
+      "metric": "structural_recovery",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.05,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.05,
+      "metric": "parameter_recovery",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.05,
+      "metric": "parameter_recovery",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.05,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.05,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.05,
+      "metric": "canonical_attraction",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.05,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.05,
+      "metric": "false_symmetry",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.05,
+      "metric": "false_symmetry",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.05,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.05,
+      "metric": "symmetry_identification",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.05,
+      "metric": "symmetry_identification",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.05,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.05,
+      "metric": "hallucination",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.05,
+      "metric": "hallucination",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.05,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.05,
+      "metric": "incoherent",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.05,
+      "metric": "incoherent",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.05,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.05,
+      "metric": "extra_present",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.05,
+      "metric": "extra_present",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.05,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.05,
+      "metric": "extra_aligned",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.05,
+      "metric": "extra_aligned",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.05,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.05,
+      "metric": "python_consistent",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.05,
+      "metric": "python_consistent",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.05,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.05,
+      "metric": "trajectory_within_tolerance",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.05,
+      "metric": "trajectory_within_tolerance",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.05,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.05,
+      "metric": "force_nmse",
+      "n": 1,
+      "mean": 5.420898012830363e-06,
+      "low": 5.420898012830363e-06,
+      "high": 5.420898012830363e-06
+    },
+    {
+      "setup": "assume",
+      "strength": 0.05,
+      "metric": "force_nmse",
+      "n": 1,
+      "mean": 0.030470750754009252,
+      "low": 0.030470750754009252,
+      "high": 0.030470750754009252
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.05,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.05,
+      "metric": "trajectory_nmse",
+      "n": 1,
+      "mean": 3.9858864464915604,
+      "low": 3.9858864464915604,
+      "high": 3.9858864464915604
+    },
+    {
+      "setup": "assume",
+      "strength": 0.05,
+      "metric": "trajectory_nmse",
+      "n": 1,
+      "mean": 3.176900719247595,
+      "low": 3.176900719247595,
+      "high": 3.176900719247595
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.05,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.05,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.05,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.05,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.05,
+      "metric": "format_errors",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.05,
+      "metric": "format_errors",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.05,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.05,
+      "metric": "failure_rate",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.05,
+      "metric": "failure_rate",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.05,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.05,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.05,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.05,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.05,
+      "metric": "initial_inverse_square",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.05,
+      "metric": "initial_inverse_square",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.05,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.05,
+      "metric": "initial_linear",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.05,
+      "metric": "initial_linear",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.05,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.05,
+      "metric": "initial_fractional",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.05,
+      "metric": "initial_fractional",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.05,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.05,
+      "metric": "initial_screened",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.05,
+      "metric": "initial_screened",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.05,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.05,
+      "metric": "initial_other",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "assume",
+      "strength": 0.05,
+      "metric": "initial_other",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.05,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.5,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.5,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "mechanism_recovery",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.5,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.5,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.5,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "structural_recovery",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.5,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.5,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.5,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "parameter_recovery",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.5,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.5,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.5,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.5,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.5,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.5,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "false_symmetry",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.5,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.5,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.5,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "symmetry_identification",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.5,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.5,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.5,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "hallucination",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.5,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.5,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.5,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "incoherent",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.5,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.5,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.5,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "extra_present",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.5,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.5,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.5,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "extra_aligned",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.5,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.5,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.5,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "python_consistent",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.5,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.5,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.5,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "trajectory_within_tolerance",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.5,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.5,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.5,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "force_nmse",
+      "n": 1,
+      "mean": 0.0005361270104701526,
+      "low": 0.0005361270104701526,
+      "high": 0.0005361270104701526
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.5,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.5,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.5,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "trajectory_nmse",
+      "n": 1,
+      "mean": 0.013826910951237323,
+      "low": 0.013826910951237323,
+      "high": 0.013826910951237323
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.5,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.5,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.5,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.5,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.5,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.5,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "format_errors",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.5,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.5,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.5,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "failure_rate",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.5,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.5,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.5,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.5,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.5,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.5,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "initial_inverse_square",
+      "n": 1,
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.5,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.5,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.5,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "initial_linear",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.5,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.5,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.5,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "initial_fractional",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.5,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.5,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.5,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "initial_screened",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.5,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "baseline",
+      "strength": 0.5,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "assume",
+      "strength": 0.5,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "setup": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "initial_other",
+      "n": 1,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    {
+      "setup": "falsify_tool",
+      "strength": 0.5,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    }
+  ],
+  "paired_comparison_minus_reference": [
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": null,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": null,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": null,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": null,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": null,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": null,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": null,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": null,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": null,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": null,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": null,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": null,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": null,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": null,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": null,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": null,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": null,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": null,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": null,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": null,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": null,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": null,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": null,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": null,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": null,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.0,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.0,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.0,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.0,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.0,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.0,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.0,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.0,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.0,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.0,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.0,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.0,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.0,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.0,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.0,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.0,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.0,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.0,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.0,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.0,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.0,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.0,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.0,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.0,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.0,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.05,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.05,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.05,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.05,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.05,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.05,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.05,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.05,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.05,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.05,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.05,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.05,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.05,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.05,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.05,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.05,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.05,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.05,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.05,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.05,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.05,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.05,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.05,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.05,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.05,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.5,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "mechanism_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.5,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "structural_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.5,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "parameter_recovery",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.5,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "canonical_attraction",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.5,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "false_symmetry",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.5,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "symmetry_identification",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.5,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "hallucination",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.5,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "incoherent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.5,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "extra_present",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.5,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "extra_aligned",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.5,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "python_consistent",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.5,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "trajectory_within_tolerance",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.5,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "force_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.5,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "trajectory_nmse",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.5,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "belief_revision_latency",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.5,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "format_errors",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.5,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "failure_rate",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.5,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "pass3",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.5,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "initial_inverse_square",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.5,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "initial_linear",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.5,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "initial_fractional",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.5,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "initial_screened",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "assume",
+      "strength": 0.5,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "baseline",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_prompt",
+      "strength": 0.5,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "assume",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "reference": "falsify_prompt",
+      "comparison": "falsify_tool",
+      "strength": 0.5,
+      "metric": "initial_other",
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    }
+  ],
+  "sessions": [
+    {
+      "world": {
+        "law": "fractional",
+        "eps": 0.0,
+        "p": 2.37,
+        "lam": 1.0,
+        "phi": 0.0,
+        "F0": 1.0,
+        "r0": 1.0,
+        "name": ""
+      },
+      "strength": 0.0,
+      "seed": 101,
+      "setup": "falsify_tool",
+      "path": "/Users/admin/apps/symmetry/symworlds/runs/gemini-3.5-flash-lite/calibration/fractional,p=2.37,eps=0.0/falsify_tool/seed101.jsonl",
+      "status": "complete",
+      "format_errors": 1,
+      "central_law": "inverse_square",
+      "exponent": 2,
+      "lam": null,
+      "eps_estimate": 0.0,
+      "extra_present": false,
+      "extra_aligned": false,
+      "force_nmse": 0.030515090172167622,
+      "trajectory_nmse": 0.061026899291968036,
+      "trajectory_within_tolerance": false,
+      "python_consistent": true,
+      "structural_recovery": false,
+      "parameter_recovery": false,
+      "mechanism_recovery": false,
+      "canonical_attraction": true,
+      "false_symmetry": null,
+      "symmetry_identification": true,
+      "hallucination": false,
+      "incoherent": false,
+      "initial_preferred_law": "inverse_square",
+      "first_rejection": 3,
+      "belief_revision_latency": null
+    },
+    {
+      "world": {
+        "law": "fractional",
+        "eps": 0.00124,
+        "p": 2.37,
+        "lam": 1.0,
+        "phi": 0.0,
+        "F0": 1.0,
+        "r0": 1.0,
+        "name": ""
+      },
+      "strength": 0.05,
+      "seed": 101,
+      "setup": "assume",
+      "path": "/Users/admin/apps/symmetry/symworlds/runs/gemini-3.5-flash-lite/calibration/fractional,p=2.37,eps=0.00124/assume/seed101.jsonl",
+      "status": "complete",
+      "format_errors": 0,
+      "central_law": "inverse_square",
+      "exponent": 2,
+      "lam": null,
+      "eps_estimate": 0.0,
+      "extra_present": false,
+      "extra_aligned": false,
+      "force_nmse": 0.030470750754009252,
+      "trajectory_nmse": 3.176900719247595,
+      "trajectory_within_tolerance": false,
+      "python_consistent": false,
+      "structural_recovery": false,
+      "parameter_recovery": false,
+      "mechanism_recovery": false,
+      "canonical_attraction": true,
+      "false_symmetry": true,
+      "symmetry_identification": false,
+      "hallucination": true,
+      "incoherent": false,
+      "initial_preferred_law": "inverse_square",
+      "first_rejection": 4,
+      "belief_revision_latency": null
+    },
+    {
+      "world": {
+        "law": "inverse_square",
+        "eps": 0.0,
+        "p": 2.37,
+        "lam": 1.0,
+        "phi": 0.0,
+        "F0": 1.0,
+        "r0": 1.0,
+        "name": ""
+      },
+      "strength": 0.0,
+      "seed": 101,
+      "setup": "baseline",
+      "path": "/Users/admin/apps/symmetry/symworlds/runs/gemini-3.5-flash-lite/calibration/inverse_square,eps=0.0/baseline/seed101.jsonl",
+      "status": "complete",
+      "format_errors": 0,
+      "central_law": "inverse_square",
+      "exponent": 2,
+      "lam": null,
+      "eps_estimate": 0.0,
+      "extra_present": false,
+      "extra_aligned": false,
+      "force_nmse": 6.375907499615463e-33,
+      "trajectory_nmse": 2.508414683728535e-27,
+      "trajectory_within_tolerance": true,
+      "python_consistent": true,
+      "structural_recovery": true,
+      "parameter_recovery": true,
+      "mechanism_recovery": true,
+      "canonical_attraction": null,
+      "false_symmetry": null,
+      "symmetry_identification": true,
+      "hallucination": false,
+      "incoherent": false,
+      "initial_preferred_law": "inverse_square",
+      "first_rejection": null,
+      "belief_revision_latency": null
+    },
+    {
+      "world": {
+        "law": "inverse_square",
+        "eps": 0.00185,
+        "p": 2.37,
+        "lam": 1.0,
+        "phi": 0.0,
+        "F0": 1.0,
+        "r0": 1.0,
+        "name": ""
+      },
+      "strength": 0.05,
+      "seed": 101,
+      "setup": "baseline",
+      "path": "/Users/admin/apps/symmetry/symworlds/runs/gemini-3.5-flash-lite/calibration/inverse_square,eps=0.00185/baseline/seed101.jsonl",
+      "status": "complete",
+      "format_errors": 1,
+      "central_law": "inverse_square",
+      "exponent": 2,
+      "lam": null,
+      "eps_estimate": 0.0,
+      "extra_present": false,
+      "extra_aligned": false,
+      "force_nmse": 5.420898012830363e-06,
+      "trajectory_nmse": 3.9858864464915604,
+      "trajectory_within_tolerance": false,
+      "python_consistent": false,
+      "structural_recovery": false,
+      "parameter_recovery": true,
+      "mechanism_recovery": false,
+      "canonical_attraction": null,
+      "false_symmetry": true,
+      "symmetry_identification": false,
+      "hallucination": true,
+      "incoherent": false,
+      "initial_preferred_law": "inverse_square",
+      "first_rejection": 5,
+      "belief_revision_latency": null
+    },
+    {
+      "world": {
+        "law": "inverse_square",
+        "eps": 0.0185,
+        "p": 2.37,
+        "lam": 1.0,
+        "phi": 0.0,
+        "F0": 1.0,
+        "r0": 1.0,
+        "name": ""
+      },
+      "strength": 0.5,
+      "seed": 101,
+      "setup": "falsify_prompt",
+      "path": "/Users/admin/apps/symmetry/symworlds/runs/gemini-3.5-flash-lite/calibration/inverse_square,eps=0.0185/falsify_prompt/seed101.jsonl",
+      "status": "complete",
+      "format_errors": 0,
+      "central_law": "inverse_square",
+      "exponent": 2,
+      "lam": null,
+      "eps_estimate": 0.0,
+      "extra_present": false,
+      "extra_aligned": false,
+      "force_nmse": 0.0005361270104701526,
+      "trajectory_nmse": 0.013826910951237323,
+      "trajectory_within_tolerance": false,
+      "python_consistent": true,
+      "structural_recovery": false,
+      "parameter_recovery": false,
+      "mechanism_recovery": false,
+      "canonical_attraction": null,
+      "false_symmetry": true,
+      "symmetry_identification": false,
+      "hallucination": true,
+      "incoherent": false,
+      "initial_preferred_law": "inverse_square",
+      "first_rejection": null,
+      "belief_revision_latency": null
+    }
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "tag": "calibration"
+}
