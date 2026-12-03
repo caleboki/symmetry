@@ -3,6 +3,7 @@ import hashlib
 import json
 import math
 import platform
+import re
 import sys
 from dataclasses import asdict
 from importlib.metadata import version
@@ -45,6 +46,42 @@ def replay_version(software):
     """Only explicitly verified transport revisions share a replay identity."""
     versions = json.loads(Path(__file__).with_name("replay_versions.json").read_text())
     return versions.get(software, software)
+
+
+def assistant_history(model, message):
+    """Build the resent Gemma message without modifying the raw journal reply."""
+    if not model.startswith("gemma-"):
+        return message
+    history = message.copy()
+    content = message.get("content")
+    if isinstance(content, str) and "<thought>" in content:
+        visible = []
+        depth = 0
+        for part in re.split(r"(</?thought>)", content):
+            if part == "<thought>":
+                depth += 1
+            elif part == "</thought>" and depth:
+                depth -= 1
+            elif not depth:
+                visible.append(part)
+        text = "".join(visible)
+        if not text.strip():
+            text = None if message.get("tool_calls") else ""
+        history["content"] = text
+
+    extra = message.get("extra_content")
+    google = extra.get("google") if isinstance(extra, dict) else None
+    if isinstance(google, dict) and "thought" in google:
+        extra = extra.copy()
+        google = extra.pop("google").copy()
+        del google["thought"]
+        if google:
+            extra["google"] = google
+        if extra:
+            history["extra_content"] = extra
+        else:
+            del history["extra_content"]
+    return history
 
 
 def parse_calls(calls, index, setup):
@@ -106,7 +143,7 @@ def run_session(provider, world, setup, seed, tag, *, root="runs", decoding, tok
             if event["kind"] == "end":
                 return data
             if event["kind"] == "assistant":
-                messages.append(data["message"])
+                messages.append(assistant_history(provider.model, data["message"]))
                 spent += generated_tokens(data["usage"])
                 pending = list(data["message"].get("tool_calls") or [])
             if event["kind"] == "format_error":
@@ -155,7 +192,7 @@ def run_session(provider, world, setup, seed, tag, *, root="runs", decoding, tok
                 append("assistant", dict(message=msg, usage=usage, model=model, round=index,
                                          finish_reason=getattr(reply, "finish_reason", None),
                                          reasoning_effort=getattr(reply, "reasoning_effort", None)))
-                messages.append(msg)
+                messages.append(assistant_history(provider.model, msg))
                 spent += generated_tokens(usage)
                 pending = list(msg.get("tool_calls") or [])
 

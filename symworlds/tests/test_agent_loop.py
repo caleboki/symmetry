@@ -187,3 +187,59 @@ def test_signed_assistant_history_survives_format_retry_and_resume(tmp_path):
     assert result["status"] == "complete" and result["format_errors"] == 1 and result["calls_used"] == 2
     journal = next(tmp_path.rglob("*.jsonl")).read_text().splitlines()
     assert [e["data"]["message"] for e in map(json.loads, journal) if e["kind"] == "assistant"] == replies
+
+
+@pytest.mark.parametrize("model", ["gemma-4-26b-a4b-it", "gemini-3.5-flash-lite"])
+def test_thought_history_on_wire_and_in_journal(tmp_path, model):
+    import httpx
+    from symworlds.agent.provider import ChatProvider, GEMINI_URL, QuotaPause
+    from symworlds.agent.scripted import power_submission
+
+    call = {"id": "signed-0", "type": "function",
+            "function": {"name": "submit", "arguments": json.dumps(power_submission())},
+            "extra_content": {"google": {"thought_signature": "opaque+/=="}}}
+    flag = {"google": {"thought": True}}
+    raw = [
+        dict(role="assistant", content="\n<thought>one\n<thought>two</thought>three</thought>\n",
+             tool_calls=[call], extra_content=flag),
+        dict(role="assistant", content=" left<thought>a</thought>\nmid<thought>b</thought> right <thought>unfinished",
+             extra_content={"google": {"thought": True, "other": 1}, "vendor": 2}),
+        dict(role="assistant", content="<thought>unfinished\nreasoning", extra_content=flag),
+        dict(role="assistant", content="visible<thought>cut short", extra_content=flag),
+    ]
+    expected = [
+        dict(role="assistant", content=None, tool_calls=[call]),
+        dict(role="assistant", content=" left\nmid right ", extra_content={"google": {"other": 1}, "vendor": 2}),
+        dict(role="assistant", content=""),
+        dict(role="assistant", content="visible"),
+    ] if model.startswith("gemma-") else raw
+    usage = dict(prompt_tokens=10, completion_tokens=1, total_tokens=17)
+    attempts = []
+
+    def handle(request):
+        payload = json.loads(request.content)
+        history = [m for m in payload["messages"] if m["role"] == "assistant"]
+        step = len(history)
+        assert history == expected[:step]
+        assert payload["max_tokens"] == 28 - step * 7
+        if step == 2 and step not in attempts:
+            attempts.append(step)
+            return httpx.Response(429, headers={"Retry-After": "120"})
+        attempts.append(step)
+        return httpx.Response(200, json={"model": model, "usage": usage,
+            "choices": [{"message": raw[step], "finish_reason": "tool_calls" if step == 0 else "length"}]})
+
+    def run():
+        with httpx.Client(transport=httpx.MockTransport(handle)) as client:
+            return run_session(ChatProvider(GEMINI_URL, model, client=client), World("linear"), "baseline",
+                               101, "calibration", root=tmp_path, decoding={"max_tokens": 100}, token_budget=28)
+
+    with pytest.raises(QuotaPause):
+        run()
+    result = run()
+    assert attempts == [0, 1, 2, 2, 3]
+    assert result["status"] == "missing_submission" and result["format_errors"] == 3
+    path, = tmp_path.rglob("*.jsonl")
+    replies = [e["data"] for e in map(json.loads, path.read_bytes().splitlines()) if e["kind"] == "assistant"]
+    assert [r["message"] for r in replies] == raw
+    assert all(r["usage"] == usage for r in replies)
