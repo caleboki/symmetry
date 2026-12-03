@@ -3,13 +3,23 @@ from .agent.protocol import SETUPS
 from .worlds import World
 
 DECODING = {"temperature": 1.0, "max_tokens": 4096}
-SESSION_TOKENS = {"calibration": 131072, "pilot": 2250}
+APPROVED_PILOT_TOKENS = {"gemini-3.5-flash-lite": 2250}
 SEEDS = {"calibration": (101,), "pilot": (1, 2, 3)}
 WORLDS = [
     (World("inverse_square"), 0.), (World("fractional", .00124), .05),
     (World("inverse_square", .0185), .5), (World("fractional"), 0.),
     (World("inverse_square", .00185), .05), (World("fractional", .0124), .5),
 ]
+
+
+def session_token_budget(model, tag):
+    if tag == "calibration":
+        return 131072
+    if model.startswith("scripted_"):
+        return 2250
+    if model not in APPROVED_PILOT_TOKENS:
+        raise ValueError(f"No approved pilot budget for {model}. Run calibration and obtain approval first.")
+    return APPROVED_PILOT_TOKENS[model]
 
 
 def grid(seeds):

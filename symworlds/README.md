@@ -111,7 +111,7 @@ Preview the first five calibration sessions with:
 python scripts/run_pilot.py --tag calibration --seeds 101 --limit 5 --dry-run
 ```
 
-The preview needs no key. The calibration proposal uses Gemini 3.5 Flash Lite,
+The preview needs no key. Gemini 3.5 Flash Lite and Gemma 4 26B A4B both use
 temperature 1.0, a limit of 4096 generated tokens per response, and 131072 per calibration
 session. Each request uses at most the remaining allowance. Other decoding fields
 use provider defaults. Gemini accounting preserves the raw usage and budgets the
@@ -128,8 +128,10 @@ the same selection. Each progress record distinguishes raw prompt and completion
 usage from generated tokens charged to the session allowance. It reports the
 largest request by combined tokens, peak prompt and generated tokens, truncated
 reply numbers, and any reasoning effort reported by the provider. After the fifth
-Gemini calibration session the runner writes the maximum observed session usage
-as a proposed uniform pilot budget in `AMENDMENTS.md` for Caleb to approve.
+seed 101 calibration session for each hosted model, the runner proposes 1.5 times
+the maximum generated tokens in a session, rounded up to the next multiple of 50.
+Caleb reviews the proposal in `AMENDMENTS.md`. The runner requires an approved
+budget for that model before starting the pilot.
 
 For unattended calibration on macOS, run this from the repository root with
 `GEMINI_API_KEY` set and the free project limits shown below.

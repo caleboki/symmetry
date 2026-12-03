@@ -2,6 +2,7 @@
 import argparse
 import fcntl
 import json
+import math
 import os
 import sys
 import time
@@ -16,7 +17,7 @@ from symworlds.agent.provider import (ChatProvider, DeadlineReached, GEMINI_URL,
                                       Limits, QuotaPause, check_deadline, generated_tokens, timestamp, wait_until)
 from symworlds.agent.scripted import Scripted
 from symworlds.agent.session_log import session_path
-from symworlds.pilot import DECODING, SEEDS, SESSION_TOKENS, grid
+from symworlds.pilot import DECODING, SEEDS, grid, session_token_budget
 
 
 def session_usage(path):
@@ -67,13 +68,16 @@ def session_usage(path):
 
 
 def propose_pilot_budget(path, sessions, model):
-    """Record the observed maximum for review, without altering the runner's pilot cap."""
+    """Propose the registered allowance from the calibration maximum."""
     maximum = max(s["generated_tokens"] for s in sessions)
+    proposal = 50 * math.ceil(1.5 * maximum / 50)
     finished = sum(s["status"] == "complete" for s in sessions)
     truncated = sum(len(s["truncated_replies"]) for s in sessions)
-    row = (f"| {date.today().isoformat()} | Pending Caleb's approval | {maximum} generated tokens "
-           f"per pilot session across all setups | Maximum across five {model} calibration sessions "
-           f"with seed 101. {finished} final submissions and {truncated} truncated replies. |")
+    allowance = f"{proposal} generated tokens per pilot session across all setups"
+    evidence = (f"Maximum across five {model} calibration sessions with seed 101. "
+                f"{finished} final submissions and {truncated} truncated replies.")
+    row = (f"| {date.today().isoformat()} | Pending Caleb's approval | {allowance} "
+           f"(1.5 × the calibration maximum of {maximum}, rounded up to the next multiple of 50) | {evidence} |")
     if not maximum:
         print("No generated tokens recorded. A pilot budget cannot be estimated.")
         return
@@ -81,11 +85,12 @@ def propose_pilot_budget(path, sessions, model):
         fcntl.flock(file, fcntl.LOCK_EX)
         file.seek(0)
         existing = file.read()
-        if row.split(" | ", 1)[1] not in existing:
+        if not any(allowance in line and f"calibration maximum of {maximum}," in line
+                   and evidence in line for line in existing.splitlines()):
             if "## Proposed pilot budget" not in existing:
                 file.write("\n## Proposed pilot budget\n\n| Date | Status | Proposal | Evidence |\n| --- | --- | --- | --- |\n")
             file.write(row + "\n")
-    print(f"Proposed pilot budget: {maximum} generated tokens per session. See {path} for approval.")
+    print(f"Calibration proposal: {proposal} generated tokens per session. See {path} for approval status.")
 
 
 def parse_deadline(value):
@@ -111,11 +116,11 @@ def run_grid(args, provider):
     if set(seeds).intersection(SEEDS[other_tag]):
         raise ValueError(f"Seed overlaps the reserved {other_tag} seeds")
     plan = list(grid(seeds))[:args.limit]
-    budget = SESSION_TOKENS[args.tag]
+    budget = session_token_budget(args.model, args.tag)
     calibration = []
     print(f"{args.model} {args.tag}, {len(plan)} sessions, {DECODING}, session budget {budget}",
           flush=True)
-    gemini = (args.model.startswith("gemini-") and
+    gemini = (args.model.startswith(("gemini-", "gemma-")) and
               (args.base_url is None or args.base_url.rstrip("/") == GEMINI_URL.rstrip("/")))
     if not args.dry_run and provider is None:
         if gemini:

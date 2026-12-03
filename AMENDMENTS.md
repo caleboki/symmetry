@@ -10,6 +10,7 @@
 | Date | Amendment |
 | --- | --- |
 | 2026-12-02 | Capable model changed from Gemini 3.8 Flash to Gemini 3.5 Flash Lite before any agent session, because the free tier allows 20 requests per day for 3.8 Flash (about one session per day) against 500 for 3.5 Flash Lite. |
+| 2026-12-02 | The weaker model is Gemma 4 26B A4B (`gemma-4-26b-a4b-it`), served by the Gemini API free tier instead of vLLM on Kaggle. The registration named Gemma 4 as a candidate. Calibration showed requests stayed under about 3,500 tokens, which fits the free tier. Hosting both models on the same provider path also avoids the risk of setting up Kaggle before December 4. The hosted weights cannot be pinned, so the journals record run dates. A rerun with open weights is planned as follow up work. Gemma's pilot budget will come from its own five calibration sessions. |
 
 ## Proposed pilot budget
 

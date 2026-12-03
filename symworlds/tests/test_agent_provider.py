@@ -27,6 +27,65 @@ def test_http_retry(monkeypatch):
     assert audits == ["request", "http_response", "retry_wait", "request", "http_response"]
 
 
+def test_gemma_16k_minute_reconciles_each_attempt(tmp_path, monkeypatch):
+    from symworlds.agent.provider import GEMINI_URL
+    quota = Quota(tmp_path / "quota", Limits(30, 16000, 14400))
+    waits, sent = [], []
+    start = 1800000000
+    monkeypatch.setattr("time.time", lambda: start + sum(waits))
+    monkeypatch.setattr("time.sleep", waits.append)
+
+    def handle(request):
+        assert len(request.content) > 16000
+        sent.append(sum(waits))
+        return httpx.Response(200, json={"choices": [{"message": {"role": "assistant"}}],
+                                        "usage": dict(prompt_tokens=3500, completion_tokens=200, total_tokens=3700)})
+
+    with httpx.Client(transport=httpx.MockTransport(handle)) as client:
+        provider = ChatProvider(GEMINI_URL, "gemma-4-26b-a4b-it", quota=quota, client=client)
+        for _ in range(5):
+            provider.complete([{"role": "user", "content": "x" * 16500}], [], {}, lambda *args: None)
+    assert sent == [0, 0, 0, 0, 60]
+    with quota.connect() as db:
+        assert db.execute("SELECT total_tokens FROM usage").fetchall() == [(3700,)] * 5
+
+
+def test_retry_keeps_estimate_until_usage_is_known(tmp_path, monkeypatch):
+    from symworlds.agent.provider import GEMINI_URL
+    quota = Quota(tmp_path / "quota", Limits(30, 16000, 14400))
+    waits = []
+    monkeypatch.setattr("time.time", lambda: 1800000000 + sum(waits))
+    monkeypatch.setattr("time.sleep", waits.append)
+    responses = iter([httpx.Response(429, headers={"Retry-After": "3"}),
+                      httpx.Response(200, json={"choices": [{"message": {"role": "assistant"}}],
+                                                "usage": dict(prompt_tokens=200, completion_tokens=250,
+                                                              total_tokens=450)})])
+    with httpx.Client(transport=httpx.MockTransport(lambda _: next(responses))) as client:
+        provider = ChatProvider(GEMINI_URL, "gemma-4-26b-a4b-it", quota=quota, client=client)
+        provider.complete([], [], {}, lambda *args: None)
+    assert waits == [3]
+    with quota.connect() as db:
+        rows = db.execute("SELECT tokens, total_tokens FROM attempts LEFT JOIN usage "
+                          "ON attempts.rowid = attempt_id ORDER BY at").fetchall()
+    (estimate, unknown), (retry_estimate, actual) = rows
+    assert estimate == retry_estimate and unknown is None and actual == 450
+    assert quota.reserve_attempt(16000 - estimate - 450 + 1, 1800000003, keep_estimate=False) == (57, None)
+
+
+def test_flash_lite_retains_byte_estimate_floor(tmp_path):
+    from symworlds.agent.provider import GEMINI_URL
+    quota = Quota(tmp_path / "quota", Limits(30, 16000, 14400))
+    response = httpx.Response(200, json={"choices": [{"message": {"role": "assistant"}}],
+                                         "usage": dict(prompt_tokens=3000, completion_tokens=50, total_tokens=3050)})
+    with httpx.Client(transport=httpx.MockTransport(lambda _: response)) as client:
+        provider = ChatProvider(GEMINI_URL, "gemini-3.5-flash-lite", quota=quota, client=client)
+        provider.complete([{"role": "user", "content": "x" * 12000}], [], {}, lambda *args: None)
+    with quota.connect() as db:
+        at, estimate = db.execute("SELECT at, tokens FROM attempts").fetchone()
+    assert estimate > 12000
+    assert quota.reserve(4000, at + 1) == 59
+
+
 @pytest.mark.parametrize("reported,expected", [({}, None), ({"reasoning_effort": "low"}, "low"),
     ({"extra_content": {"google": {"thinkingConfig": {"thinkingLevel": "HIGH"}}}}, "HIGH")])
 def test_response_metadata_not_inferred_from_request(reported, expected):

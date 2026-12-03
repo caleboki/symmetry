@@ -1,4 +1,5 @@
 import json
+import pytest
 from scripts.run_pilot import main, parser, run
 from symworlds.agent.provider import QuotaPause, generated_tokens
 from symworlds.agent.scripted import Scripted
@@ -51,7 +52,8 @@ def test_tag_budgets_and_seeds(tmp_path, capsys):
     assert len(lines) == 72 and {line.split("seed=")[1] for line in lines} == {"1","2","3"}
 
 
-def test_calibration_report_and_pending_proposal(tmp_path, monkeypatch, capsys):
+@pytest.mark.parametrize("model", ["gemini-3.5-flash-lite", "gemma-4-26b-a4b-it"])
+def test_calibration_report_and_pending_proposal(model, tmp_path, monkeypatch, capsys):
     from scripts import run_pilot
     from symworlds.agent.provider import ChatReply
     class MockGemini(Scripted):
@@ -67,7 +69,8 @@ def test_calibration_report_and_pending_proposal(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(run_pilot, "ROOT", tmp_path / "project")
     log = tmp_path / "AMENDMENTS.md"
     log.write_text("# Implementation clarifications\n")
-    args = parser().parse_args(["--tag", "calibration", "--limit", "5", "--root", str(tmp_path / "runs")])
+    args = parser().parse_args(["--model", model, "--tag", "calibration", "--limit", "5",
+                                "--root", str(tmp_path / "runs")])
     mock = MockGemini("newton")
     mock.model = args.model
     assert run(args, mock) == 0
@@ -83,7 +86,9 @@ def test_calibration_report_and_pending_proposal(tmp_path, monkeypatch, capsys):
     assert [r["finish_reason"] for r in replies] == ["length"] + ["tool_calls"] * 9
     assert replies[0]["reasoning_effort"] is None
     original = log.read_text()
-    assert "Pending Caleb's approval | 114 generated tokens" in original
+    assert "Pending Caleb's approval | 200 generated tokens" in original
+    assert "1.5 × the calibration maximum of 114, rounded up to the next multiple of 50" in original
+    assert f"five {model} calibration sessions with seed 101" in original
     assert run(args, mock) == 0 and log.read_text() == original
 
 
@@ -165,10 +170,10 @@ def test_503_wait_stops_at_deadline(tmp_path, monkeypatch):
     def handle(request):
         requests.append(request)
         return httpx.Response(503)
-    args = parser().parse_args(["--tag", "pilot", "--model", "mock", "--limit", "1", "--root", str(tmp_path),
+    args = parser().parse_args(["--tag", "pilot", "--limit", "1", "--root", str(tmp_path),
                                 "--keep-going", "--deadline", "2027-01-15T08:00:10Z"])
     with httpx.Client(transport=httpx.MockTransport(handle)) as client:
-        assert run(args, ChatProvider("http://local", "mock", client=client)) == 124
+        assert run(args, ChatProvider("http://local", args.model, client=client)) == 124
     assert waits == [10] and len(requests) == 1
 
 
@@ -240,11 +245,47 @@ def test_gemini_model_selection_reaches_transport_and_journal(tmp_path, monkeypa
 
     with httpx.Client(transport=httpx.MockTransport(handle)) as client:
         monkeypatch.setattr(httpx, "Client", lambda **kwargs: client)
-        for model, option in [("gemini-3.5-flash-lite", []), ("gemini-3.8-flash", ["--model", "gemini-3.8-flash"])]:
+        for model, tag, budget in [("gemini-3.5-flash-lite", "pilot", 2250),
+                                   ("gemini-3.8-flash", "calibration", 131072),
+                                   ("gemma-4-26b-a4b-it", "calibration", 131072)]:
             seen.clear()
-            assert main(["--tag", "calibration", "--limit", "1", "--rpm", "15", "--tpm", "250000",
-                         "--rpd", "500", *option]) == 0
+            assert main(["--tag", tag, "--limit", "1", "--rpm", "30", "--tpm", "250000",
+                         "--rpd", "500", "--model", model]) == 0
             assert seen == [model] * 9
             path, = (tmp_path / "runs" / model).rglob("*.jsonl")
-            assert json.loads(path.read_bytes().splitlines()[0])["data"]["model"] == model
+            header = json.loads(path.read_bytes().splitlines()[0])["data"]
+            assert (header["model"], header["token_budget"]) == (model, budget)
+            assert header["decoding"] == {"temperature": 1.0, "max_tokens": 4096}
             assert (tmp_path / f"quota.sqlite.{model}").is_file()
+
+
+@pytest.mark.parametrize("model", ["gemma-4-26b-a4b-it", "other-model"])
+def test_unapproved_pilot_stops_before_provider_or_journal(model, tmp_path, capsys):
+    with pytest.raises(SystemExit):
+        main(["--model", model, "--tag", "pilot", "--root", str(tmp_path)])
+    assert f"No approved pilot budget for {model}" in capsys.readouterr().err
+    assert not list(tmp_path.iterdir())
+
+
+def test_gemma_hosted_requires_limits_and_key(monkeypatch, tmp_path, capsys):
+    for var in ("GEMINI_API_KEY", "GEMINI_RPM", "GEMINI_TPM", "GEMINI_RPD"):
+        monkeypatch.delenv(var, raising=False)
+    args = ["--tag", "calibration", "--model", "gemma-4-26b-a4b-it", "--root", str(tmp_path)]
+    with pytest.raises(SystemExit):
+        main(args)
+    assert "Supply --rpm, --tpm and --rpd" in capsys.readouterr().err
+    with pytest.raises(SystemExit):
+        main(args + ["--rpm", "30", "--tpm", "16000", "--rpd", "14400"])
+    assert "Set GEMINI_API_KEY" in capsys.readouterr().err
+    assert not list(tmp_path.iterdir())
+
+
+def test_flash_calibration_replay_preserves_approved_row(tmp_path):
+    from scripts.run_pilot import ROOT, propose_pilot_budget
+    approved = (ROOT.parent / "AMENDMENTS.md").read_bytes()
+    path = tmp_path / "AMENDMENTS.md"
+    path.write_bytes(approved)
+    sessions = [dict(generated_tokens=n, status="complete", truncated_replies=[])
+                for n in (1000, 1468, 1200, 1100, 900)]
+    propose_pilot_budget(path, sessions, "gemini-3.5-flash-lite")
+    assert path.read_bytes() == approved

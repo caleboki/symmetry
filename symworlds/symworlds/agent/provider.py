@@ -110,11 +110,18 @@ class Quota:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as db:
             db.execute("CREATE TABLE IF NOT EXISTS attempts (at REAL, tokens INTEGER)")
+            # Leave the attempts schema compatible with existing runners and ledgers.
+            db.execute("CREATE TABLE IF NOT EXISTS usage (attempt_id INTEGER PRIMARY KEY, total_tokens INTEGER)")
 
     def connect(self):
         return sqlite3.connect(self.path, timeout=30)
 
     def reserve(self, tokens, now):
+        delay, _ = self.reserve_attempt(tokens, now)
+        return delay
+
+    def reserve_attempt(self, tokens, now, *, keep_estimate=True):
+        """Return the wait in seconds and the row ID of a successful reservation."""
         if tokens > self.limits.tpm:
             raise InfrastructureError("Request exceeds configured minute token capacity")
         local = datetime.fromtimestamp(now, ZoneInfo("America/Los_Angeles"))
@@ -125,12 +132,20 @@ class Quota:
                                 (midnight.timestamp(),)).fetchone()
             if daily >= self.limits.rpd:
                 raise QuotaPause((midnight + timedelta(days=1)).timestamp())
-            rows = db.execute("SELECT at,tokens FROM attempts WHERE at > ? ORDER BY at",
-                              (now - 60,)).fetchall()
-            if len(rows) >= self.limits.rpm or tokens + sum(n for _, n in rows) > self.limits.tpm:
-                return rows[0][0] + 60 - now
-            db.execute("INSERT INTO attempts VALUES (?,?)", (now, tokens))
-        return 0
+            rows = db.execute("""
+                SELECT at, tokens, coalesce(total_tokens, tokens)
+                FROM attempts LEFT JOIN usage ON attempt_id = attempts.rowid
+                WHERE at > ? ORDER BY at
+            """, (now - 60,)).fetchall()
+            used = sum(max(estimate, actual) if keep_estimate else actual for _, estimate, actual in rows)
+            if len(rows) >= self.limits.rpm or tokens + used > self.limits.tpm:
+                return rows[0][0] + 60 - now, None
+            attempt_id = db.execute("INSERT INTO attempts VALUES (?,?)", (now, tokens)).lastrowid
+        return 0, attempt_id
+
+    def record_usage(self, attempt_id, total_tokens):
+        with self.connect() as db:
+            db.execute("INSERT INTO usage VALUES (?,?)", (attempt_id, total_tokens))
 
 
 class ChatProvider:
@@ -152,9 +167,13 @@ class ChatProvider:
         while True:
             check_deadline(self.deadline)
             if self.quota:
-                # Conservative byte count for input tokens, including function definitions.
-                estimate = len(json.dumps(payload, ensure_ascii=False).encode())
-                while delay := self.quota.reserve(estimate, time.time()):
+                size = len(json.dumps(payload, ensure_ascii=False).encode())
+                gemma = self.model.startswith("gemma-")
+                estimate = math.ceil(size / 4) if gemma else size
+                while True:
+                    delay, attempt_id = self.quota.reserve_attempt(estimate, time.time(), keep_estimate=not gemma)
+                    if attempt_id is not None:
+                        break
                     wait_until(time.time() + delay, "Minute quota", self.deadline, audit)
             audit("request", payload)
             try:
@@ -173,18 +192,20 @@ class ChatProvider:
                 reason = type(exc).__name__
                 retry_after = None
             else:
-                audit("http_response", {"status": response.status_code, "body": response.text})
+                audit("http_response", {"at": timestamp(time.time()), "status": response.status_code,
+                                        "body": response.text})
                 if response.is_success:
                     try:
                         data = response.json()
+                        usage = data.get("usage", {})
                         if self.base_url == GEMINI_URL.rstrip("/"):
-                            usage = data.get("usage", {})
                             if not all(type(usage.get(k)) is int and usage[k] >= 0
                                        for k in ("prompt_tokens", "completion_tokens", "total_tokens")):
                                 raise InfrastructureError("Incomplete Gemini usage fields")
+                        if self.quota and type(usage.get("total_tokens")) is int and usage["total_tokens"] >= 0:
+                            self.quota.record_usage(attempt_id, usage["total_tokens"])
                         choice = data["choices"][0]
                         message = choice["message"]
-                        usage = data.get("usage", {})
                         return ChatReply(message, usage, data.get("model"), choice.get("finish_reason"),
                                          reported_effort(choice, message, data, usage))
                     except (KeyError, IndexError, TypeError, ValueError) as exc:
