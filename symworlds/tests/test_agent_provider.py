@@ -86,6 +86,32 @@ def test_flash_lite_retains_byte_estimate_floor(tmp_path):
     assert quota.reserve(4000, at + 1) == 59
 
 
+def test_context_guard_at_exact_limit_and_first_request(tmp_path):
+    from symworlds.agent.provider import ContextLimit, PromptUsage, estimate_prompt_tokens
+    prior = [{"role": "user", "content": "old" * 1000}]
+    added = [{"role": "tool", "content": "measurement"}]
+    old_tool, new_tool = {"name": "submit"}, {"name": "observe"}
+    messages = prior + added
+    tools = [old_tool, new_tool]
+    previous = PromptUsage(800, len(prior), [old_tool])
+    limit = 800 + estimate_prompt_tokens(added, [new_tool])
+    quota = Quota(tmp_path / "quota", Limits(30, limit, 14400))
+    assert estimate_prompt_tokens(messages, tools, previous) == limit
+    response = httpx.Response(200, json={"choices": [{"message": {"role": "assistant"}}]})
+    requests = []
+    def handle(request):
+        requests.append(request)
+        return response
+    with httpx.Client(transport=httpx.MockTransport(handle)) as client:
+        provider = ChatProvider("http://local", "gemma-test", quota=quota, client=client)
+        with pytest.raises(ContextLimit):
+            provider.complete(messages, tools, {}, lambda *args: None)
+        provider.complete(messages, tools, {}, lambda *args: None, previous_prompt=previous)
+    with quota.connect() as db:
+        assert db.execute("SELECT count(*) FROM attempts").fetchone() == (1,)
+    assert len(requests) == 1
+
+
 @pytest.mark.parametrize("reported,expected", [({}, None), ({"reasoning_effort": "low"}, "low"),
     ({"extra_content": {"google": {"thinkingConfig": {"thinkingLevel": "HIGH"}}}}, "HIGH")])
 def test_response_metadata_not_inferred_from_request(reported, expected):

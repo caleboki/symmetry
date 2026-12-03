@@ -4,7 +4,7 @@ from .worlds import World
 
 DECODING = {"temperature": 1.0, "max_tokens": 4096}
 DECODING_OVERRIDES = {"gemma-4-26b-a4b-it": {"reasoning_effort": "minimal"}}
-APPROVED_PILOT_TOKENS = {"gemini-3.5-flash-lite": 2250}
+APPROVED_PILOT_TOKENS = {"gemini-3.5-flash-lite": 2250, "gemma-4-26b-a4b-it": 15300}
 SEEDS = {"calibration": (101,), "pilot": (1, 2, 3)}
 WORLDS = [
     (World("inverse_square"), 0.), (World("fractional", .00124), .05),

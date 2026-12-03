@@ -228,6 +228,7 @@ def test_pilot_grid_groups_all_combinations_before_next_seed():
     ("gemini-3.5-flash-lite", "pilot", 2250, {}),
     ("gemini-3.8-flash", "calibration", 131072, {}),
     ("gemma-4-26b-a4b-it", "calibration", 131072, {"reasoning_effort": "minimal"}),
+    ("gemma-4-26b-a4b-it", "pilot", 15300, {"reasoning_effort": "minimal"}),
     ("gemma-other", "calibration", 131072, {}),
 ])
 def test_model_decoding_reaches_transport_header_and_journal(model, tag, budget, effort, tmp_path, monkeypatch, capsys):
@@ -265,7 +266,7 @@ def test_model_decoding_reaches_transport_header_and_journal(model, tag, budget,
     assert (tmp_path / f"quota.sqlite.{model}").is_file()
 
 
-@pytest.mark.parametrize("model", ["gemma-4-26b-a4b-it", "other-model"])
+@pytest.mark.parametrize("model", ["gemma-other", "other-model"])
 def test_unapproved_pilot_stops_before_provider_or_journal(model, tmp_path, capsys):
     with pytest.raises(SystemExit):
         main(["--model", model, "--tag", "pilot", "--root", str(tmp_path)])

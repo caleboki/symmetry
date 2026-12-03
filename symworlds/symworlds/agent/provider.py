@@ -92,6 +92,31 @@ class QuotaPause(InfrastructureError):
         super().__init__(f"Quota exhausted until {resume_at}")
 
 
+class ContextLimit(Exception):
+    def __init__(self, estimated_tokens, tpm):
+        self.estimated_tokens, self.tpm = estimated_tokens, tpm
+        super().__init__(f"Estimated prompt of {estimated_tokens} tokens exceeds {tpm} TPM")
+
+
+@dataclass(frozen=True)
+class PromptUsage:
+    tokens: int | None
+    message_count: int
+    tools: list
+
+
+def estimate_prompt_tokens(messages, tools, previous=None):
+    tokens = 0
+    if previous is not None and previous.tokens is not None:
+        tokens = previous.tokens
+        messages = messages[previous.message_count:]
+        tools = [tool for tool in tools if tool not in previous.tools]
+    # Numeric observations are token dense. All five Gemma calibration sessions
+    # used at least 1.55 serialized bytes per additional reported prompt token.
+    size = sum(len(json.dumps(item, ensure_ascii=False).encode()) for item in (*messages, *tools))
+    return tokens + math.ceil(size / 1.5)
+
+
 @dataclass(frozen=True)
 class Limits:
     rpm: int
@@ -123,7 +148,7 @@ class Quota:
     def reserve_attempt(self, tokens, now, *, keep_estimate=True):
         """Return the wait in seconds and the row ID of a successful reservation."""
         if tokens > self.limits.tpm:
-            raise InfrastructureError("Request exceeds configured minute token capacity")
+            raise ContextLimit(tokens, self.limits.tpm)
         local = datetime.fromtimestamp(now, ZoneInfo("America/Los_Angeles"))
         midnight = local.replace(hour=0, minute=0, second=0, microsecond=0)
         with self.connect() as db:
@@ -159,17 +184,24 @@ class ChatProvider:
     def gemini_free(cls, ledger, limits, *, model):
         return cls(GEMINI_URL, model, os.environ["GEMINI_API_KEY"], Quota(ledger, limits))
 
-    def complete(self, messages, tools, decoding, audit):
+    def complete(self, messages, tools, decoding, audit, *, previous_prompt=None):
         payload = dict(model=self.model, messages=messages, tools=tools, **decoding)
         headers = {"Authorization": f"Bearer {self.key}"} if self.key else {}
         unavailable_delays = iter((30, 60, 120, 300))
         other_delays = iter((1, 2, 4))
+        if self.quota:
+            check_deadline(self.deadline)
+            tpm = self.quota.limits.tpm
+            expected = estimate_prompt_tokens(messages, tools, previous_prompt)
+            if expected > tpm:
+                raise ContextLimit(expected, tpm)
+            size = len(json.dumps(payload, ensure_ascii=False).encode())
+            gemma = self.model.startswith("gemma-")
+            # A request that fits may still need the entire minute for its reservation.
+            estimate = min(tpm, math.ceil(size / 4) if gemma else size)
         while True:
             check_deadline(self.deadline)
             if self.quota:
-                size = len(json.dumps(payload, ensure_ascii=False).encode())
-                gemma = self.model.startswith("gemma-")
-                estimate = math.ceil(size / 4) if gemma else size
                 while True:
                     delay, attempt_id = self.quota.reserve_attempt(estimate, time.time(), keep_estimate=not gemma)
                     if attempt_id is not None:

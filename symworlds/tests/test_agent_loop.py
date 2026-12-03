@@ -30,6 +30,51 @@ def test_resume_rounds(tmp_path):
     assert [e["data"]["round"] for e in events if e["kind"] == "tool"] == list(range(9))
 
 
+@pytest.mark.parametrize("metered", [True, False])
+def test_context_limit_is_terminal_and_restored_on_resume(tmp_path, metered):
+    import httpx
+    from scripts.analyze import analyze, read_sessions
+    from symworlds.agent.provider import ChatProvider, GEMINI_URL, Limits, Quota
+    from symworlds.agent.scripted import power_submission
+
+    model = "gemma-4-26b-a4b-it"
+    quota = Quota(tmp_path / "quota", Limits(30, 16000, 14400)) if metered else None
+    requests = []
+    def handle(request):
+        requests.append(request)
+        assert not metered or len(requests) == 1
+        call = dict(id="call", type="function", function=dict(name="submit", arguments=json.dumps(power_submission())))
+        return httpx.Response(200, json={"choices": [{"message": dict(role="assistant", tool_calls=[call])}],
+                                        "usage": dict(prompt_tokens=15998, completion_tokens=1, total_tokens=15999)})
+
+    def run():
+        with httpx.Client(transport=httpx.MockTransport(handle)) as client:
+            provider = ChatProvider(GEMINI_URL, model, quota=quota, client=client)
+            return run_session(provider, World("inverse_square"), "falsify_tool", 1, "pilot", root=tmp_path,
+                               decoding={"max_tokens": 4096}, token_budget=15300)
+
+    result = run()
+    if not metered:
+        assert result["status"] == "complete" and len(requests) == 9
+        return
+    assert result["status"] == "context_limit" and result["round"] == 1
+    assert result["estimated_prompt_tokens"] > result["tpm"] == 16000
+    path, = tmp_path.rglob("*.jsonl")
+    lines = path.read_bytes().splitlines(keepends=True)
+    assert [json.loads(line)["kind"] for line in lines[-2:]] == ["prompt", "end"]
+    # Crash after the previous tool result. The reconstructed guard must make
+    # exactly the same decision before reserving a request, including on rerun.
+    path.write_bytes(b"".join(lines[:-2]))
+    assert run() == run() == result and len(requests) == 1
+    assert path.read_bytes() == b"".join(lines)
+    with quota.connect() as db:
+        assert db.execute("SELECT count(*) FROM attempts").fetchone() == (1,)
+    rows = read_sessions(tmp_path, model, "pilot")
+    assert rows[0]["rerun"] is False and rows[0]["mechanism_recovery"] is False
+    counts = analyze(rows, draws=5)["counts"]["falsify_tool"]
+    assert counts["failures"] == {"context_limit": 1} and counts["infrastructure_interruptions"] == 0
+
+
 def test_resume_committed_experiment(tmp_path):
     from symworlds.agent.scripted import Scripted
     kwargs = dict(decoding={"max_tokens": 1024}, token_budget=8000)

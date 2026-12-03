@@ -13,7 +13,7 @@ from jsonschema import ValidationError, validate
 
 from ..simulator import Lab
 from .protocol import SCHEMAS, prompt, tools_for, validate_submission
-from .provider import InfrastructureError, check_deadline, generated_tokens
+from .provider import ContextLimit, InfrastructureError, PromptUsage, check_deadline, generated_tokens
 from .session_log import journal, session_path
 from .tools import experiment
 
@@ -137,12 +137,19 @@ def run_session(provider, world, setup, seed, tag, *, root="runs", decoding, tok
         pending = None
         error_counts = [0] * 9
         last_failure = None
+        metered = getattr(provider, "quota", None) is not None
+        quota_options = {}
         # Replay committed messages and simulator checkpoints, never reissue a committed tool.
         for event in events:
             data = event["data"]
             if event["kind"] == "end":
                 return data
+            if metered and event["kind"] == "prompt":
+                available = data["tools"]
             if event["kind"] == "assistant":
+                if metered:
+                    quota_options["previous_prompt"] = PromptUsage(data["usage"].get("prompt_tokens"),
+                                                                  len(messages), available)
                 messages.append(assistant_history(provider.model, data["message"]))
                 spent += generated_tokens(data["usage"])
                 pending = list(data["message"].get("tool_calls") or [])
@@ -163,9 +170,9 @@ def run_session(provider, world, setup, seed, tag, *, root="runs", decoding, tok
                 elif data.get("submission"):
                     index = 9
 
-        def finish(status):
+        def finish(status, **details):
             result = dict(status=status, calls_used=lab.calls_used, round=min(index, 8),
-                          format_errors=sum(error_counts))
+                          format_errors=sum(error_counts), **details)
             append("end", result)
             return result
 
@@ -180,8 +187,10 @@ def run_session(provider, world, setup, seed, tag, *, root="runs", decoding, tok
                 available = tools_for(setup, initial=index == 0)
                 append("prompt", dict(messages=messages, tools=available, decoding=settings, round=index))
                 try:
-                    reply = provider.complete(messages, available, settings, append)
+                    reply = provider.complete(messages, available, settings, append, **quota_options)
                     msg, usage, model = reply
+                except ContextLimit as exc:
+                    return finish("context_limit", estimated_prompt_tokens=exc.estimated_tokens, tpm=exc.tpm)
                 except InfrastructureError as exc:
                     append("interrupted", {"reason": str(exc)})
                     raise
@@ -192,6 +201,8 @@ def run_session(provider, world, setup, seed, tag, *, root="runs", decoding, tok
                 append("assistant", dict(message=msg, usage=usage, model=model, round=index,
                                          finish_reason=getattr(reply, "finish_reason", None),
                                          reasoning_effort=getattr(reply, "reasoning_effort", None)))
+                if metered:
+                    quota_options["previous_prompt"] = PromptUsage(usage.get("prompt_tokens"), len(messages), available)
                 messages.append(assistant_history(provider.model, msg))
                 spent += generated_tokens(usage)
                 pending = list(msg.get("tool_calls") or [])
