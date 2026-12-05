@@ -13,7 +13,7 @@ Does searching for symmetries help a scientific agent discover laws that deviate
 
 LLM agents probed simulated two dimensional force worlds through a budgeted experiment interface and submitted a force law each round. Four setups (Baseline, Assume symmetry, Falsify by prompt, Falsify with a symmetry test tool) ran in six worlds over three seeds: 72 sessions on Gemini 3.5 Flash Lite and 38 on Gemma 4 26B A4B, all on free tiers.
 
-- **Canonical attraction.** In worlds with a fractional force law (exponent 2.37), 33 of 36 Flash Lite sessions submitted the inverse square law instead.
+- **Canonical attraction.** In worlds with a fractional force law (exponent 2.37), 33 of 36 Flash Lite sessions submitted the inverse square law instead. In 28 of those 33 sessions, the agent's own data had already rejected both canonical laws at the 95% level, by round 3 at the median.
 - **False symmetry.** All 48 Flash Lite sessions in anisotropic worlds claimed rotational symmetry, which those worlds break. No agent ever dropped a symmetry it had claimed.
 - **Falsification without revision.** In 4 of 6 sessions in strongly anisotropic worlds, the agent's own symmetry test rejected rotation at 2.5 to 3.5 times the noise floor. All four kept claiming it.
 - **A floor effect.** Full mechanism recovery happened only in the one world where the textbook law was true, so the setups differ mainly in canonical attraction and false symmetry.
