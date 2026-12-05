@@ -16,7 +16,7 @@ LLM agents probed simulated two dimensional force worlds through a budgeted expe
 ![Agents kept the textbook law even after their own data rejected it](docs/canonical_attraction_evidence.png)
 
 - **Canonical attraction.** In worlds with a fractional force law (exponent 2.37), 33 of 36 Flash Lite sessions submitted the inverse square law instead. In 28 of those 33 sessions, the agent's own data had already rejected both canonical laws at the 95% level, by round 3 at the median.
-- **False symmetry.** All 48 Flash Lite sessions in anisotropic worlds claimed rotational symmetry, which those worlds break. No agent ever dropped a symmetry it had claimed.
+- **False symmetry.** All 48 Flash Lite sessions in anisotropic worlds claimed rotational symmetry, which those worlds break. Every one still claimed it at the end.
 - **Falsification without revision.** In 4 of 6 sessions in strongly anisotropic worlds, the agent's own symmetry test rejected rotation at 2.5 to 3.5 times the noise floor. All four kept claiming it.
 - **A floor effect.** Full mechanism recovery happened only in the one world where the textbook law was true, so the setups differ mainly in canonical attraction and false symmetry.
 
